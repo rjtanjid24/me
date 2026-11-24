@@ -1,6 +1,14 @@
 {
   "photos": [
     {
+      "src": "assets/images/gallery/IMG_20261124_103548.jpg",
+      "title": "ময়মনসিংহ সাংবাদিক সমিতি, ঢাকা'র দ্বি বার্ষিক সাধারণ সভা ও সম্মেলন '২৭-২৮",
+      "title_en": "Biennial general meeting and conference of Mymensingh Journalists Association, Dhaka.",
+      "category": "সংগঠন",
+      "category_en": "Organization",
+      "featured": true
+    },
+    {
       "src": "assets/images/gallery/cm_f_26.jpeg",
       "title": "ক্যারিয়ার মিটআপ, ফুলবাড়ীয়া-২০২৬",
       "title_en": "Career MeetUp Fulbaria 2026",
