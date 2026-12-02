@@ -3,24 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>অ্যাডমিন ইনবক্স | SMS</title>
+    <title>Welcome back — Letters Inbox</title>
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="apple-touch-icon" href="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atma:wght@400;500;600&family=Caveat:wght@500;600&family=Dancing+Script:wght@500;600&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.maateen.me/ekushey-aloukik/font.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    
+
     <style>
         :root {
-            --bg-color: #0f172a;
-            --glass-bg: rgba(30, 41, 59, 0.8);
-            --glass-border: rgba(255, 255, 255, 0.12);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #7c3aed;
-            --accent-hover: #6d28d9;
-            --success: #10b981;
-            --danger: #ef4444;
+            --bg-light: #f8fafc;
+            --surface: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --border: #e2e8f0;
         }
 
         * {
@@ -30,526 +34,522 @@
         }
 
         body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: var(--bg-color);
-            background-image: radial-gradient(circle at top right, #1e293b, transparent 45%),
-                              radial-gradient(circle at bottom left, #0f172a, transparent 45%);
-            color: var(--text-primary);
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-light);
+            background-image: radial-gradient(circle at top right, #f3e8ff 0%, transparent 45%),
+                              radial-gradient(circle at bottom left, #eff6ff 0%, transparent 45%);
+            color: var(--text-dark);
             min-height: 100vh;
-            line-height: 1.6;
         }
 
-        /* --- Auth Screen --- */
+        /* --- Clean Light Login Screen (Matching Screenshot) --- */
         #authScreen {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.97);
-            backdrop-filter: blur(18px);
+            background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px;
             z-index: 1000;
         }
 
-        .auth-box {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 36px 28px;
-            border-radius: 20px;
-            text-align: center;
+        .login-container {
             width: 100%;
-            max-width: 390px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            max-width: 380px;
         }
 
-        .auth-icon {
-            width: 56px;
-            height: 56px;
-            background: rgba(124, 58, 237, 0.18);
-            color: #a78bfa;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin: 0 auto 16px;
-            border: 1px solid rgba(124, 58, 237, 0.35);
+        .login-container h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #111827;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
         }
 
-        .auth-box h2 { font-size: 1.35rem; margin-bottom: 6px; }
-        .auth-box p { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 22px; }
-
-        .auth-box input {
-            width: 100%;
-            padding: 13px 16px;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            color: white;
-            margin-bottom: 16px;
-            text-align: center;
-            font-size: 1.1rem;
-            letter-spacing: 2px;
-            outline: none;
-        }
-        .auth-box input:focus { border-color: #a78bfa; }
-
-        .auth-box button {
-            width: 100%;
-            padding: 13px;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-family: inherit;
-            font-weight: 600;
+        .login-container .subtitle {
             font-size: 1rem;
-            transition: background 0.2s;
+            color: #6b7280;
+            margin-bottom: 32px;
         }
-        .auth-box button:hover:not(:disabled) { background: var(--accent-hover); }
-        .auth-box button:disabled { background: #475569; cursor: not-allowed; }
+
+        .input-label {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .password-wrap {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .password-wrap input {
+            width: 100%;
+            padding: 15px 46px 15px 18px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            color: #111827;
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .password-wrap input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.35);
+        }
+
+        .login-btn:hover:not(:disabled) { background: var(--primary-hover); }
+        .login-btn:disabled { background: #9ca3af; cursor: not-allowed; box-shadow: none; }
 
         .error-msg {
-            color: #fca5a5;
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            margin-top: 14px;
+            color: #dc2626;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            margin-top: 16px;
             display: none;
+            text-align: center;
         }
 
-        /* --- Main Dashboard --- */
+        /* --- Main Light Dashboard --- */
         #mainDashboard {
             display: none;
-            padding: 20px 14px 60px;
-            max-width: 780px;
+            max-width: 720px;
             margin: 0 auto;
+            padding: 20px 14px 60px;
         }
 
-        .header {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
+        .top-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 16px 20px;
+            padding: 14px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 18px;
-            gap: 12px;
-            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
         }
 
-        .header-title {
+        .brand-box {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .header-title h1 { font-size: 1.25rem; font-weight: 600; }
 
-        .controls {
+        .brand-box img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .brand-box h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .brand-box span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .top-actions {
             display: flex;
             gap: 8px;
-            align-items: center;
         }
 
-        .status-badge {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-            padding: 5px 11px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .status-badge .dot {
-            width: 7px;
-            height: 7px;
-            background: var(--success);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        .icon-btn {
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid var(--glass-border);
-            color: var(--text-primary);
+        .tool-btn {
             width: 36px;
             height: 36px;
             border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--text-dark);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: 0.2s;
         }
-        .icon-btn:hover { background: var(--accent); border-color: var(--accent); }
-        .icon-btn.danger:hover { background: var(--danger); border-color: var(--danger); }
+        .tool-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .tool-btn.active-notif { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+        .tool-btn.lock-btn:hover { background: #ef4444; border-color: #ef4444; color: #fff; }
 
-        /* Search & Stats Toolbar */
-        .toolbar {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .stat-pill {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 10px 16px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-        }
-        .stat-pill strong { color: #a78bfa; font-size: 1.05rem; }
-
-        .search-box {
-            flex: 1;
-            min-width: 200px;
-            position: relative;
-        }
-        .search-box input {
-            width: 100%;
-            padding: 10px 14px 10px 36px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            color: white;
-            font-family: inherit;
-            font-size: 0.9rem;
-            outline: none;
-        }
-        .search-box i {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-        }
-
-        /* Message Card Container */
-        .message-list {
+        /* Inbox List View */
+        .inbox-list {
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 10px;
         }
 
-        .message-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 18px;
-            padding: 16px;
+        .inbox-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: box-shadow 0.2s, border-color 0.2s;
         }
 
-        /* Admin Only Metadata (ছবিতে ডাউনলোড হবে না) */
-        .admin-meta-bar {
+        .inbox-item:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        /* List Row Header (Clickable) */
+        .item-summary {
+            padding: 14px 18px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-            padding: 0 4px;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
         }
 
-        .meta-sender {
+        .sender-col {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .sender-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: #f3e8ff;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .sender-details {
+            min-width: 0;
+        }
+
+        .sender-name {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sender-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .meta-right {
             display: flex;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            flex-shrink: 0;
         }
 
-        .meta-name {
-            color: #f8fafc;
-            font-weight: 600;
-            background: rgba(124, 58, 237, 0.2);
-            border: 1px solid rgba(124, 58, 237, 0.35);
-            padding: 2px 10px;
-            border-radius: 20px;
-        }
-
-        .meta-email {
-            color: #94a3b8;
-            font-size: 0.82rem;
-        }
-
-        .meta-time {
-            font-family: system-ui, sans-serif;
+        .item-date {
             font-size: 0.78rem;
-            color: #94a3b8;
+            color: var(--text-muted);
+            text-align: right;
         }
 
-        /* --- Downloadable Clean Letter Paper --- */
-        .letter-export-wrap {
-            border-radius: 14px;
+        .chevron-icon {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            transition: transform 0.25s;
+        }
+
+        .inbox-item.open .chevron-icon {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        /* Expandable Letter Body */
+        .item-content {
+            display: none;
+            padding: 0 18px 16px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .inbox-item.open .item-content {
+            display: block;
+            padding-top: 14px;
+        }
+
+        /* --- Letter Paper Design (Clean Export Area) --- */
+        .letter-export-box {
+            border-radius: 12px;
             overflow: hidden;
-        }
-
-        .letter-paper {
             position: relative;
-            border-radius: 14px;
-            overflow: hidden;
         }
 
-        .letter-inner {
-            position: relative;
-            padding: 26px 24px 44px;
-            min-height: 170px;
-        }
-
-        .letter-text {
-            font-size: 1.06rem;
-            line-height: 1.78;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            position: relative;
-            z-index: 2;
-        }
-
-        .postal-stamp {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            width: 48px;
-            height: 48px;
-            border: 2px double rgba(100, 116, 139, 0.35);
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.52rem;
-            font-weight: 700;
-            color: rgba(100, 116, 139, 0.45);
-            transform: rotate(12deg);
-            text-transform: uppercase;
-        }
-
-        .paper-brand {
-            position: absolute;
-            bottom: 12px;
-            left: 22px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            opacity: 0.65;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* 4 Matching Paper Templates */
+        /* Ribbon Border (Solid CSS + SVG compatible for html2canvas) */
         .tpl-ribbon {
-            background: repeating-linear-gradient(
-                135deg,
-                #dc2626 0px, #dc2626 10px,
-                #ffffff 10px, #ffffff 20px,
-                #1e3a8a 20px, #1e3a8a 30px,
-                #ffffff 30px, #ffffff 40px
-            );
-            padding: 7px;
+            background-color: #ffffff;
+            border: 8px solid transparent;
+            border-image: repeating-linear-gradient(135deg, #dc2626 0 10px, #ffffff 10px 20px, #1e3a8a 20px 30px, #ffffff 30px 40px) 8;
         }
-        .tpl-ribbon .letter-inner {
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-            border-radius: 8px;
+        .tpl-ribbon .paper-inner {
+            background: #ffffff;
             color: #1e293b;
         }
 
         .tpl-vintage {
-            background: radial-gradient(circle at center, #fbf0d9 20%, #e6cfa3 85%, #cfa96e 100%);
-            border: 1px solid #c8a265;
-            box-shadow: inset 0 0 35px rgba(139, 90, 43, 0.22);
+            background-color: #f5e6c8;
+            border: 2px solid #cfa96e;
         }
-        .tpl-vintage .letter-inner { color: #4a2c11; }
-        .tpl-vintage .postal-stamp { border-color: rgba(120, 72, 30, 0.35); color: rgba(120, 72, 30, 0.5); }
+        .tpl-vintage .paper-inner {
+            background-color: #f5e6c8;
+            color: #4a2c11;
+        }
 
         .tpl-curve {
-            background: #f3f2ee;
-            border: 1px solid #dcdad3;
+            background-color: #f4f3ef;
+            border: 1.5px solid #dcdad3;
         }
-        .tpl-curve::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 34px;
-            height: 34px;
-            background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.08) 52%, #e2e0d8 60%);
-            border-top-left-radius: 8px;
+        .tpl-curve .paper-inner {
+            background-color: #f4f3ef;
+            color: #1e293b;
         }
-        .tpl-curve .letter-inner { color: #1e293b; }
 
         .tpl-margin {
             background-color: #ffffff;
-            background-image: repeating-linear-gradient(transparent 0px, transparent 31px, #cbd5e1 32px);
-            background-position: 0 22px;
-            border: 1px solid #cbd5e1;
+            border: 1.5px solid #cbd5e1;
+            position: relative;
         }
-        .tpl-margin::before {
-            content: '';
+        .tpl-margin .margin-line {
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 38px;
+            left: 36px;
             width: 2px;
-            background-color: rgba(239, 68, 68, 0.45);
-            z-index: 1;
+            background-color: #f87171;
         }
-        .tpl-margin .letter-inner { padding-left: 50px; color: #0f172a; }
-        .tpl-margin .paper-brand { left: 50px; }
+        .tpl-margin .paper-inner {
+            background-color: #ffffff;
+            padding-left: 48px !important;
+            color: #0f172a;
+        }
 
-        /* Action Buttons */
-        .card-footer-actions {
+        .paper-inner {
+            padding: 22px 20px 38px;
+            min-height: 150px;
+            position: relative;
+        }
+
+        .letter-message {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .paper-watermark {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            opacity: 0.6;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .tpl-margin .paper-watermark { left: 48px; }
+
+        /* Fonts */
+        .font-aloukik { font-family: 'Ekushey Aloukik', 'Hind Siliguri', sans-serif; font-size: 1.15rem; }
+        .font-hind { font-family: 'Hind Siliguri', sans-serif; }
+        .font-galada { font-family: 'Galada', cursive; font-size: 1.12rem; }
+        .font-atma { font-family: 'Atma', cursive; }
+        .font-serif-bn { font-family: 'Noto Serif Bengali', serif; }
+        .font-caveat { font-family: 'Caveat', cursive; font-size: 1.25rem; }
+        .font-dancing { font-family: 'Dancing Script', cursive; font-size: 1.2rem; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+
+        /* Single Line Icon-Only Action Row */
+        .icon-action-row {
             display: flex;
+            align-items: center;
             justify-content: flex-end;
             gap: 10px;
             margin-top: 12px;
         }
 
-        .action-btn {
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.84rem;
-            font-weight: 500;
-            cursor: pointer;
+        .circle-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--text-dark);
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            border: 1px solid var(--glass-border);
-            transition: 0.2s;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
         }
 
-        .btn-copy {
-            background: rgba(15, 23, 42, 0.6);
-            color: var(--text-secondary);
+        .circle-icon-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
         }
-        .btn-copy:hover { color: white; border-color: rgba(255,255,255,0.25); }
 
-        .btn-download {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
-        .btn-download:hover:not(:disabled) { background: var(--accent-hover); }
-        .btn-download:disabled { opacity: 0.6; cursor: wait; }
-
-        .loading {
+        .empty-state {
             text-align: center;
             padding: 40px 20px;
-            color: var(--text-secondary);
-            background: var(--glass-bg);
+            background: var(--surface);
             border-radius: 16px;
-            border: 1px solid var(--glass-border);
-        }
-
-        @media (max-width: 600px) {
-            .card-footer-actions {
-                flex-direction: column;
-            }
-            .action-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .letter-inner {
-                padding: 20px 18px 40px;
-            }
-            .tpl-margin .letter-inner { padding-left: 44px; }
-            .tpl-margin .paper-brand { left: 44px; }
+            border: 1px solid var(--border);
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
 
-    <!-- Login Screen -->
+    <!-- Clean Login Screen -->
     <div id="authScreen">
-        <div class="auth-box">
-            <div class="auth-icon"><i class="fas fa-user-shield"></i></div>
-            <h2>সিকিউর অ্যাডমিন ইনবক্স</h2>
-            <p>গোপন পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
-            <input type="password" id="passInput" placeholder="••••••••" onkeypress="handleEnter(event)" autocomplete="off">
-            <button id="loginBtn" onclick="checkPassword()">প্রবেশ করুন</button>
+        <div class="login-container">
+            <h1>Welcome back</h1>
+            <p class="subtitle">Log in to read your letters.</p>
+
+            <label class="input-label" for="passInput">Password</label>
+            <div class="password-wrap">
+                <input type="password" id="passInput" placeholder="••••••••" onkeypress="handleEnter(event)" autocomplete="current-password">
+                <button type="button" class="toggle-eye" onclick="togglePassVisibility()" aria-label="Show password">
+                    <i class="far fa-eye" id="eyeIcon"></i>
+                </button>
+            </div>
+
+            <button id="loginBtn" class="login-btn" onclick="checkPassword()">Log in</button>
             <div id="errorMsg" class="error-msg"></div>
         </div>
     </div>
 
-    <!-- Main Dashboard -->
+    <!-- Clean Light Dashboard -->
     <div id="mainDashboard">
-        <div class="header">
-            <div class="header-title">
-                <i class="fas fa-feather-alt" style="color: #a78bfa; font-size: 1.3rem;"></i>
-                <h1>উড়ো চিঠি ইনবক্স</h1>
+        <div class="top-bar">
+            <div class="brand-box">
+                <img src="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg" alt="Tanjid Shuvro">
+                <div>
+                    <h2>Letters Inbox</h2>
+                    <span id="totalCount">0 letters</span>
+                </div>
             </div>
-            <div class="controls">
-                <div class="status-badge"><span class="dot"></span> Live</div>
-                <button class="icon-btn" id="enableNotifBtn" onclick="enableNotifications()" title="নোটিফিকেশন">
-                    <i class="fas fa-bell-slash"></i>
+            <div class="top-actions">
+                <button class="tool-btn" id="installAppBtn" style="display:none;" onclick="installPWA()" title="Add to Home Screen">
+                    <i class="fas fa-mobile-alt"></i>
                 </button>
-                <button class="icon-btn" id="refreshBtn" onclick="fetchMessages(true)" title="রিফ্রেশ">
+                <button class="tool-btn" id="notifBtn" onclick="enableNotifications()" title="Enable Notifications">
+                    <i class="far fa-bell"></i>
+                </button>
+                <button class="tool-btn" id="refreshBtn" onclick="fetchMessages(true)" title="Refresh">
                     <i class="fas fa-sync-alt"></i>
                 </button>
-                <button class="icon-btn danger" onclick="lockDashboard()" title="লক করুন">
+                <button class="tool-btn lock-btn" onclick="lockDashboard()" title="Lock">
                     <i class="fas fa-lock"></i>
                 </button>
             </div>
         </div>
 
-        <div class="toolbar">
-            <div class="stat-pill">
-                <i class="fas fa-envelope" style="color: #a78bfa;"></i>
-                মোট চিঠি: <strong id="totalCount">0</strong>
-            </div>
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="নাম বা বার্তা খুঁজুন..." oninput="filterMessages()">
-            </div>
-        </div>
-
-        <div class="message-list" id="messageContainer">
-            <div class="loading"><i class="fas fa-spinner fa-spin"></i> ডাটা লোড হচ্ছে...</div>
+        <div class="inbox-list" id="inboxContainer">
+            <div class="empty-state"><i class="fas fa-spinner fa-spin"></i> Loading letters...</div>
         </div>
     </div>
 
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZynAjWJGT0SQXS2WpiftLDmqwwJFuXTiAwXAUYexKzdBkeyVWf8l076MJP-HP2Lnt/exec';
 
-        let sessionAuthHash = ""; // ব্রাউজার র‍্যামে শুধু SHA-256 হ্যাশ থাকবে
-        let allMessages = [];
+        let sessionAuthHash = "";
         let previousCount = 0;
         let isFirstLoad = true;
-        let notificationsEnabled = false;
         let refreshTimer = null;
+        let deferredPrompt = null;
 
-        // Browser Native SHA-256 Hashing
+        // Register Service Worker for PWA & Background Notifications
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installAppBtn').style.display = 'flex';
+        });
+
+        async function installPWA() {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            document.getElementById('installAppBtn').style.display = 'none';
+        }
+
+        function togglePassVisibility() {
+            const input = document.getElementById('passInput');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'far fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'far fa-eye';
+            }
+        }
+
         async function sha256(message) {
             const msgBuffer = new TextEncoder().encode(message);
             const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        // UTF-8 Safe Base64 Decoder
         function decodeBase64Utf8(base64) {
             const binaryString = atob(base64);
             const bytes = new Uint8Array(binaryString.length);
-            for (let i = 0; i < binaryString.length; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
+            for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
             return new TextDecoder('utf-8').decode(bytes);
         }
 
@@ -566,11 +566,10 @@
             if (!rawPass) return;
 
             loginBtn.disabled = true;
-            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> যাচাই করা হচ্ছে...';
+            loginBtn.textContent = 'Verifying...';
             errorMsg.style.display = 'none';
 
             try {
-                // মূল পাসওয়ার্ড না পাঠিয়ে SHA-256 হ্যাশ পাঠানো হচ্ছে
                 const hashedPass = await sha256(rawPass);
                 const response = await fetch(`${SCRIPT_URL}?auth=${hashedPass}`);
                 const result = await response.json();
@@ -580,34 +579,38 @@
                     inputEl.value = '';
                     document.getElementById('authScreen').style.display = 'none';
                     document.getElementById('mainDashboard').style.display = 'block';
-                    
+
+                    // সার্ভিস ওয়ার্কারকে হ্যাশ পাঠানো যাতে ব্যাকগ্রাউন্ড চেক করতে পারে
+                    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+                        navigator.serviceWorker.controller.postMessage({
+                            type: 'INIT_SYNC',
+                            scriptUrl: SCRIPT_URL,
+                            authHash: hashedPass
+                        });
+                    }
+
                     const decodedData = JSON.parse(decodeBase64Utf8(result.payload));
                     processData(decodedData);
-                    refreshTimer = setInterval(() => fetchMessages(false), 30000);
+                    refreshTimer = setInterval(() => fetchMessages(false), 25000);
                 } else {
-                    errorMsg.textContent = result.status === "locked" 
-                        ? result.message 
-                        : "পাসওয়ার্ড সঠিক নয়!";
+                    errorMsg.textContent = result.status === "locked" ? result.message : "Incorrect password!";
                     errorMsg.style.display = 'block';
                     inputEl.value = '';
-                    inputEl.focus();
                 }
-            } catch (error) {
-                errorMsg.textContent = "সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে!";
+            } catch (err) {
+                errorMsg.textContent = "Connection error! Please try again.";
                 errorMsg.style.display = 'block';
             } finally {
                 loginBtn.disabled = false;
-                loginBtn.textContent = 'প্রবেশ করুন';
+                loginBtn.textContent = 'Log in';
             }
         }
 
         function lockDashboard() {
             sessionAuthHash = "";
-            allMessages = [];
             clearInterval(refreshTimer);
             isFirstLoad = true;
             previousCount = 0;
-            document.getElementById('messageContainer').innerHTML = '';
             document.getElementById('mainDashboard').style.display = 'none';
             document.getElementById('authScreen').style.display = 'flex';
         }
@@ -616,225 +619,243 @@
             if (!("Notification" in window)) return;
             Notification.requestPermission().then(permission => {
                 if (permission === 'granted') {
-                    notificationsEnabled = true;
-                    const btn = document.getElementById('enableNotifBtn');
+                    const btn = document.getElementById('notifBtn');
+                    btn.classList.add('active-notif');
                     btn.innerHTML = '<i class="fas fa-bell"></i>';
-                    btn.style.borderColor = 'var(--success)';
-                    btn.style.color = 'var(--success)';
+                    new Notification("Notifications Enabled", {
+                        body: "You will be notified when a new letter arrives.",
+                        icon: "https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg"
+                    });
                 }
             });
         }
 
-        function playAlertSound() {
-            if (!notificationsEnabled) return;
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.frequency.setValueAtTime(880, ctx.currentTime);
-                gain.gain.setValueAtTime(0.1, ctx.currentTime);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.15);
-            } catch (e) {}
-        }
-
         function formatDate(dateString) {
             if (!dateString) return '';
-            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true };
-            return new Date(dateString).toLocaleDateString('en-US', options);
+            const d = new Date(dateString);
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + 
+                   ' • ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
         }
 
         async function fetchMessages(isManual = false) {
             if (!sessionAuthHash) return;
-            const refreshIcon = document.querySelector('#refreshBtn i');
-            if (isManual) refreshIcon.classList.add('fa-spin');
+            const icon = document.querySelector('#refreshBtn i');
+            if (isManual) icon.classList.add('fa-spin');
 
             try {
                 const response = await fetch(`${SCRIPT_URL}?auth=${sessionAuthHash}`);
                 const result = await response.json();
-
                 if (result.status === "success" && result.payload) {
                     const decodedData = JSON.parse(decodeBase64Utf8(result.payload));
                     processData(decodedData);
-                } else {
-                    lockDashboard();
                 }
-            } catch (error) {
-                console.error("Fetch error:", error);
-            } finally {
-                if (isManual) setTimeout(() => refreshIcon.classList.remove('fa-spin'), 500);
+            } catch (e) {} finally {
+                if (isManual) setTimeout(() => icon.classList.remove('fa-spin'), 400);
             }
         }
 
         function processData(data) {
-            allMessages = [...data].reverse();
-            const currentCount = allMessages.length;
+            const reversed = [...data].reverse();
+            const count = reversed.length;
 
-            if (!isFirstLoad && currentCount > previousCount) {
-                const newCount = currentCount - previousCount;
-                playAlertSound();
-                if (notificationsEnabled && Notification.permission === "granted") {
-                    new Notification("নতুন উড়ো চিঠি!", {
-                        body: allMessages[0].message.substring(0, 50) + "..."
+            if (!isFirstLoad && count > previousCount && Notification.permission === "granted") {
+                navigator.serviceWorker.ready.then(reg => {
+                    reg.showNotification(`New Letter from ${reversed[0].name || 'Someone'}`, {
+                        body: reversed[0].message.substring(0, 60) + "...",
+                        icon: "https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg"
                     });
-                }
-                document.title = `(${newCount}) নতুন চিঠি!`;
+                });
             }
 
-            document.getElementById('totalCount').innerText = currentCount;
-            filterMessages();
-            previousCount = currentCount;
+            document.getElementById('totalCount').textContent = `${count} letters`;
+            renderList(reversed);
+            previousCount = count;
             isFirstLoad = false;
         }
 
-        function filterMessages() {
-            const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            if (!query) {
-                renderMessages(allMessages);
-                return;
-            }
-            const filtered = allMessages.filter(m => 
-                (m.name && m.name.toLowerCase().includes(query)) ||
-                (m.message && m.message.toLowerCase().includes(query)) ||
-                (m.email && m.email.toLowerCase().includes(query))
-            );
-            renderMessages(filtered);
-        }
-
-        function renderMessages(messages) {
-            const container = document.getElementById('messageContainer');
+        function renderList(messages) {
+            const container = document.getElementById('inboxContainer');
+            // খোলা থাকা কার্ডগুলোর আইডি মনে রাখা
+            const openIds = new Set([...document.querySelectorAll('.inbox-item.open')].map(el => el.dataset.id));
             container.innerHTML = '';
 
             if (messages.length === 0) {
-                container.innerHTML = '<div class="loading">কোনো চিঠি পাওয়া যায়নি।</div>';
+                container.innerHTML = '<div class="empty-state">No letters yet.</div>';
                 return;
             }
 
             const validTemplates = ['ribbon', 'vintage', 'curve', 'margin'];
 
             messages.forEach((msg, index) => {
-                const captureId = `clean-letter-${index}`;
+                const itemId = String(msg.id || index);
                 const tpl = validTemplates.includes(msg.template) ? msg.template : 'ribbon';
+                const fontClass = `font-${msg.font || 'hind'}`;
+                const senderName = msg.name || 'প্রেরক';
+                const initial = senderName.charAt(0).toUpperCase();
 
-                const card = document.createElement('div');
-                card.className = 'message-card';
+                const item = document.createElement('div');
+                item.className = `inbox-item ${openIds.has(itemId) ? 'open' : ''}`;
+                item.dataset.id = itemId;
 
-                // ১. অ্যাডমিনের দেখার জন্য প্রেরকের তথ্য (ছবিতে ডাউনলোড হবে না)
-                const metaBar = document.createElement('div');
-                metaBar.className = 'admin-meta-bar';
+                // ১. লিস্ট রো (ক্লিক করলে চিঠি খুলবে)
+                const summary = document.createElement('div');
+                summary.className = 'item-summary';
+                summary.onclick = () => item.classList.toggle('open');
 
-                const metaSender = document.createElement('div');
-                metaSender.className = 'meta-sender';
+                const senderCol = document.createElement('div');
+                senderCol.className = 'sender-col';
 
-                const nameBadge = document.createElement('span');
-                nameBadge.className = 'meta-name';
-                nameBadge.innerHTML = `<i class="far fa-user"></i> `;
-                nameBadge.appendChild(document.createTextNode(msg.name || 'Anonymous'));
-                metaSender.appendChild(nameBadge);
+                const avatar = document.createElement('div');
+                avatar.className = 'sender-avatar';
+                avatar.textContent = initial;
 
-                if (msg.email && msg.email !== "Not provided") {
-                    const emailSpan = document.createElement('span');
-                    emailSpan.className = 'meta-email';
-                    emailSpan.innerHTML = `<i class="far fa-envelope"></i> `;
-                    emailSpan.appendChild(document.createTextNode(msg.email));
-                    metaSender.appendChild(emailSpan);
+                const details = document.createElement('div');
+                details.className = 'sender-details';
+
+                const nameEl = document.createElement('div');
+                nameEl.className = 'sender-name';
+                nameEl.textContent = senderName;
+
+                const subEl = document.createElement('div');
+                subEl.className = 'sender-sub';
+                subEl.textContent = (msg.email && msg.email !== 'Not provided') ? msg.email : formatDate(msg.timestamp);
+
+                details.appendChild(nameEl);
+                details.appendChild(subEl);
+                senderCol.appendChild(avatar);
+                senderCol.appendChild(details);
+
+                const metaRight = document.createElement('div');
+                metaRight.className = 'meta-right';
+                metaRight.innerHTML = `
+                    <span class="item-date">${formatDate(msg.timestamp)}</span>
+                    <i class="fas fa-chevron-down chevron-icon"></i>
+                `;
+
+                summary.appendChild(senderCol);
+                summary.appendChild(metaRight);
+
+                // ২. চিঠির ভেতরের অংশ (ক্লিক করলে ওপেন হবে)
+                const content = document.createElement('div');
+                content.className = 'item-content';
+
+                const exportBox = document.createElement('div');
+                exportBox.className = `letter-export-box tpl-${tpl}`;
+
+                if (tpl === 'margin') {
+                    const mLine = document.createElement('div');
+                    mLine.className = 'margin-line';
+                    exportBox.appendChild(mLine);
                 }
 
-                const timeSpan = document.createElement('span');
-                timeSpan.className = 'meta-time';
-                timeSpan.innerHTML = `<i class="far fa-clock"></i> ${formatDate(msg.timestamp)}`;
+                const paperInner = document.createElement('div');
+                paperInner.className = 'paper-inner';
 
-                metaBar.appendChild(metaSender);
-                metaBar.appendChild(timeSpan);
+                const msgText = document.createElement('div');
+                msgText.className = `letter-message ${fontClass}`;
+                msgText.textContent = msg.message;
 
-                // ২. শুধুমাত্র মূল চিঠির অংশ (যা ছবি হিসেবে ডাউনলোড হবে)
-                const exportWrap = document.createElement('div');
-                exportWrap.className = 'letter-export-wrap';
-                exportWrap.id = captureId;
+                const watermark = document.createElement('div');
+                watermark.className = 'paper-watermark';
+                watermark.textContent = 'উড়ো চিঠি • Tanjid Shuvro';
 
-                const paper = document.createElement('div');
-                paper.className = `letter-paper tpl-${tpl}`;
+                paperInner.appendChild(msgText);
+                paperInner.appendChild(watermark);
+                exportBox.appendChild(paperInner);
 
-                const inner = document.createElement('div');
-                inner.className = 'letter-inner';
-
-                const stamp = document.createElement('div');
-                stamp.className = 'postal-stamp';
-                stamp.innerHTML = `<span>Post</span><span>Mail</span>`;
-
-                const textDiv = document.createElement('div');
-                textDiv.className = 'letter-text';
-                textDiv.textContent = msg.message;
-
-                const brand = document.createElement('div');
-                brand.className = 'paper-brand';
-                brand.innerHTML = `<i class="fas fa-feather-alt"></i> চিঠি`;
-
-                inner.appendChild(stamp);
-                inner.appendChild(textDiv);
-                inner.appendChild(brand);
-                paper.appendChild(inner);
-                exportWrap.appendChild(paper);
-
-                // ৩. অ্যাকশন বাটনসমূহ
-                const actions = document.createElement('div');
-                actions.className = 'card-footer-actions';
+                // ৩. এক লাইনে শুধু আইকন বাটন (Copy + Download)
+                const actionRow = document.createElement('div');
+                actionRow.className = 'icon-action-row';
 
                 const copyBtn = document.createElement('button');
-                copyBtn.className = 'action-btn btn-copy';
-                copyBtn.innerHTML = `<i class="far fa-copy"></i> Copy Text`;
-                copyBtn.onclick = () => {
+                copyBtn.className = 'circle-icon-btn';
+                copyBtn.title = 'Copy Text';
+                copyBtn.innerHTML = '<i class="far fa-copy"></i>';
+                copyBtn.onclick = (e) => {
+                    e.stopPropagation();
                     navigator.clipboard.writeText(msg.message);
-                    copyBtn.innerHTML = `<i class="fas fa-check"></i> Copied!`;
-                    setTimeout(() => copyBtn.innerHTML = `<i class="far fa-copy"></i> Copy Text`, 2000);
+                    copyBtn.innerHTML = '<i class="fas fa-check" style="color:#10b981;"></i>';
+                    setTimeout(() => copyBtn.innerHTML = '<i class="far fa-copy"></i>', 1800);
                 };
 
                 const dlBtn = document.createElement('button');
-                dlBtn.className = 'action-btn btn-download';
-                dlBtn.innerHTML = `<i class="fas fa-image"></i> Save Letter Photo`;
-                dlBtn.onclick = () => downloadCleanLetter(captureId, dlBtn);
+                dlBtn.className = 'circle-icon-btn';
+                dlBtn.title = 'Download Image';
+                dlBtn.innerHTML = '<i class="fas fa-download"></i>';
+                dlBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    downloadStyledLetter(exportBox, tpl, dlBtn);
+                };
 
-                actions.appendChild(copyBtn);
-                actions.appendChild(dlBtn);
+                actionRow.appendChild(copyBtn);
+                actionRow.appendChild(dlBtn);
 
-                card.appendChild(metaBar);
-                card.appendChild(exportWrap);
-                card.appendChild(actions);
-                container.appendChild(card);
+                content.appendChild(exportBox);
+                content.appendChild(actionRow);
+
+                item.appendChild(summary);
+                item.appendChild(content);
+                container.appendChild(item);
             });
         }
 
-        // নাম, ইমেইল বা সময় ছাড়াই শুধু মূল চিঠিটি ছবি হিসেবে ডাউনলোড করবে
-        async function downloadCleanLetter(elementId, btn) {
-            const target = document.getElementById(elementId);
-            const originalHTML = btn.innerHTML;
-            
+        // নিখুঁত ডিজাইনসহ ইমেজ ডাউনলোড ফাংশন (ধূসর হওয়ার সমস্যা সমাধান)
+        async function downloadStyledLetter(element, tpl, btn) {
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
             btn.disabled = true;
-            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> তৈরি হচ্ছে...`;
 
             try {
-                const canvas = await html2canvas(target, {
-                    scale: 3, // সোশ্যাল মিডিয়ার জন্য ক্রিস্টাল ক্লিয়ার কোয়ালিটি
-                    backgroundColor: null,
+                // ক্লোন তৈরি করে অফ-স্ক্রিনে নিখুঁত রেন্ডারিং নিশ্চিত করা হচ্ছে
+                const clone = element.cloneNode(true);
+                clone.style.width = '480px';
+                clone.style.position = 'fixed';
+                clone.style.left = '-9999px';
+                clone.style.top = '0';
+                clone.style.borderRadius = '12px';
+
+                // Ribbon বর্ডার html2canvas-এ নিখুঁত দেখানোর জন্য SVG ডাটা URI ব্যবহার
+                if (tpl === 'ribbon') {
+                    const ribbonSvg = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M-10,10 l20,-20 M0,40 l40,-40 M30,50 l20,-20' stroke='%23dc2626' stroke-width='10'/%3E%3Cpath d='M-10,30 l40,-40 M10,50 l40,-40' stroke='%231e3a8a' stroke-width='10'/%3E%3C/svg%3E")`;
+                    clone.style.border = 'none';
+                    clone.style.padding = '8px';
+                    clone.style.backgroundImage = ribbonSvg;
+                    clone.style.backgroundRepeat = 'repeat';
+                    const inner = clone.querySelector('.paper-inner');
+                    inner.style.borderRadius = '6px';
+                    inner.style.backgroundColor = '#ffffff';
+                }
+
+                // Margin লাইনের জন্য সরল ব্যাকগ্রাউন্ড নিশ্চিত করা
+                if (tpl === 'margin') {
+                    const inner = clone.querySelector('.paper-inner');
+                    inner.style.backgroundImage = 'repeating-linear-gradient(transparent 0px, transparent 29px, #cbd5e1 30px)';
+                    inner.style.backgroundPosition = '0 14px';
+                }
+
+                document.body.appendChild(clone);
+                await document.fonts.ready;
+
+                const canvas = await html2canvas(clone, {
+                    scale: 3,
                     useCORS: true,
+                    backgroundColor: '#ffffff',
                     logging: false
                 });
 
+                document.body.removeChild(clone);
+
                 const link = document.createElement('a');
-                link.download = `UroChithi_${Date.now()}.png`;
-                link.href = canvas.toDataURL("image/png", 1.0);
+                link.download = `Letter_TanjidShuvro_${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
                 link.click();
             } catch (err) {
-                alert("ছবি তৈরি করতে সমস্যা হয়েছে!");
+                alert('ছবি ডাউনলোড করতে সমস্যা হয়েছে।');
             } finally {
+                btn.innerHTML = origHTML;
                 btn.disabled = false;
-                btn.innerHTML = originalHTML;
             }
         }
-
-        window.onfocus = () => { document.title = "অ্যাডমিন ইনবক্স | SMS"; };
     </script>
 </body>
 </html>
