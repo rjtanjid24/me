@@ -4,6 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>তানজিদ শুভ্র — চিঠি পাঠান</title>
+    <meta name="description" content="তানজিদ শুভ্র-কে আপনার অনুভূতি, মতামত বা যেকোনো বার্তা পাঠান সুন্দর চিঠির পাতায়।">
+
+    <!-- Browser Tab Icon (Favicon & Apple Touch Icon) -->
+    <link rel="icon" type="image/jpeg" href="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
+    <link rel="apple-touch-icon" href="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
+
+    <!-- Open Graph / Social Media Share Preview (Facebook, Messenger, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="উড়ো চিঠি • তানজিদ শুভ্র">
+    <meta property="og:url" content="https://tanjidshuvro.pro.bd/sms/">
+    <meta property="og:title" content="তানজিদ শুভ্র — চিঠি পাঠান">
+    <meta property="og:description" content="আপনার মনের কথা, মতামত বা যেকোনো বার্তা সুন্দর কাগজে লিখে পাঠিয়ে দিন।">
+    <meta property="og:image" content="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
+    <meta property="og:image:secure_url" content="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="তানজিদ শুভ্র">
+
+    <!-- Twitter / X Card Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://tanjidshuvro.pro.bd/sms/">
+    <meta name="twitter:title" content="তানজিদ শুভ্র — আমাকে একটি চিঠি পাঠান">
+    <meta name="twitter:description" content="আপনার মনের কথা, মতামত বা যেকোনো বার্তা সুন্দর কাগজে লিখে পাঠিয়ে দিন।">
+    <meta name="twitter:image" content="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- বাংলা ও ইংরেজি অফিশিয়াল ও হ্যান্ডরাইটিং ফন্ট -->
@@ -63,7 +88,7 @@
         .avatar {
             width: 50px;
             height: 50px;
-            border-radius: 50%; /* সম্পূর্ণ গোলাকার */
+            border-radius: 50%;
             object-fit: cover;
             border: 2.5px solid #ffffff;
             box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
@@ -193,7 +218,7 @@
         .letter-paper {
             position: relative;
             border-radius: 12px;
-            height: 165px; /* মাঝারি ও সুন্দর সাইজ */
+            height: 165px;
             overflow: hidden;
             transition: all 0.25s ease;
         }
@@ -285,7 +310,7 @@
         .tpl-margin .letter-inner { padding-left: 42px; color: #0f172a; }
         .tpl-margin .paper-brand { left: 42px; }
 
-        /* ৪. লেখার নিচে ফন্ট ড্রপডাউন (নিজ নিজ ফন্টে প্রিভিউসহ) */
+        /* ৪. লেখার নিচে ফন্ট ড্রপডাউন */
         .font-select {
             width: 100%;
             padding: 9px 12px;
@@ -368,7 +393,7 @@
             <img src="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg" alt="তানজিদ শুভ্র" class="avatar">
             <div class="profile-info">
                 <h1>তানজিদ শুভ্র</h1>
-                <p>আপনার বার্তা বা চিঠি পাঠান</p>
+                <p>আপনার বার্তা পাঠান</p>
             </div>
         </div>
 
@@ -410,16 +435,16 @@
                     </div>
                 </div>
 
-                <!-- ৪. লেখার নিচে ফন্ট ড্রপডাউন (অফিসিয়াল নাম ও নিজস্ব ফন্ট প্রিভিউসহ) -->
+                <!-- ৪. লেখার নিচে ফন্ট ড্রপডাউন -->
                 <select id="fontSelector" class="font-select font-hind" onchange="changeFont(this.value)">
-                    <option value="hind" style="font-family: 'Hind Siliguri', sans-serif;">Hind Siliguri (হিন্দ শিলিগুরি)</option>
-                    <option value="aloukik" style="font-family: 'Ekushey Aloukik', sans-serif;">Ekushey Aloukik (একুশে অলৌকিক)</option>
-                    <option value="galada" style="font-family: 'Galada', cursive;">Galada (গালাদা)</option>
-                    <option value="atma" style="font-family: 'Atma', cursive;">Atma (আত্মা)</option>
-                    <option value="serif-bn" style="font-family: 'Noto Serif Bengali', serif;">Noto Serif Bengali (নোটো শেরিফ)</option>
-                    <option value="caveat" style="font-family: 'Caveat', cursive;">Caveat (Handwriting)</option>
-                    <option value="dancing" style="font-family: 'Dancing Script', cursive;">Dancing Script (Calligraphy)</option>
-                    <option value="playfair" style="font-family: 'Playfair Display', serif;">Playfair Display (Classic Serif)</option>
+                    <option value="hind" style="font-family: 'Hind Siliguri', sans-serif;">Hind Siliguri</option>
+                    <option value="aloukik" style="font-family: 'Ekushey Aloukik', sans-serif;">Ekushey Aloukik</option>
+                    <option value="galada" style="font-family: 'Galada', cursive;">Galada</option>
+                    <option value="atma" style="font-family: 'Atma', cursive;">Atma</option>
+                    <option value="serif-bn" style="font-family: 'Noto Serif Bengali', serif;">Noto Serif Bengali</option>
+                    <option value="caveat" style="font-family: 'Caveat', cursive;">Caveat</option>
+                    <option value="dancing" style="font-family: 'Dancing Script', cursive;">Dancing Script</option>
+                    <option value="playfair" style="font-family: 'Playfair Display', serif;">Playfair Display</option>
                 </select>
 
                 <!-- ৫. সেন্টার অ্যালাইনমেন্টে সেন্ড বাটন -->
