@@ -1,7 +1,8 @@
 {
   "name": "Tanjid Shuvro Letters",
   "short_name": "Letters",
-  "start_url": "./dashboard.html",
+  "start_url": "/sms/dashboard",
+  "scope": "/sms/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#7c3aed",
