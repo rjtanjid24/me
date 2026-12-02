@@ -2,13 +2,16 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Send me a SMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tanjid Shuvro — Send a Letter</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- বাংলা ও ইংরেজি স্টাইলিশ ও হ্যান্ডরাইটিং ফন্ট -->
+    <link href="https://fonts.googleapis.com/css2?family=Atma:wght@400;500;600&family=Caveat:wght@500;600&family=Dancing+Script:wght@500;600&family=Galada&family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <!-- Ekushey Aloukik Webfont -->
+    <link href="https://fonts.maateen.me/ekushey-aloukik/font.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --bg-page: #f8fafc;
@@ -26,61 +29,61 @@
             padding: 0;
         }
 
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
+        html, body {
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden; /* স্ক্রিন ফিক্সড থাকবে, স্ক্রল হবে না */
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
             background-color: var(--bg-page);
-            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-image: radial-gradient(circle at top right, #f3e8ff 0%, transparent 45%),
+                              radial-gradient(circle at bottom left, #e0f2fe 0%, transparent 45%);
             color: var(--text-main);
-            min-height: 100vh;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px 14px;
+            padding: 12px;
         }
 
-        .wrapper {
+        .app-shell {
             width: 100%;
-            max-width: 520px;
+            max-width: 500px;
+            height: 100%;
+            max-height: 760px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
         }
 
         /* Profile Header */
         .profile-header {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 18px;
+            gap: 12px;
+            flex-shrink: 0;
             padding: 0 4px;
         }
 
         .avatar {
-            width: 58px;
-            height: 58px;
+            width: 48px;
+            height: 48px;
             border-radius: 14px;
             object-fit: cover;
-            background: linear-gradient(135deg, #7c3aed, #3b82f6);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
             flex-shrink: 0;
         }
 
         .profile-info h1 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 700;
             line-height: 1.2;
             color: var(--text-main);
         }
 
         .profile-info p {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            margin-top: 2px;
         }
 
         /* Main Card */
@@ -88,52 +91,59 @@
             background: var(--card-bg);
             border: 1px solid var(--border-light);
             border-radius: 20px;
-            padding: 22px;
-            box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+            padding: 16px;
+            box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
         }
 
-        /* Template Selector */
+        /* Top Controls: Template Thumbs + Font Dropdown */
+        .design-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+
         .template-selector {
             display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 20px;
+            gap: 8px;
         }
 
         .tpl-thumb {
-            width: 64px;
-            height: 64px;
-            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
             cursor: pointer;
             border: 2px solid var(--border-light);
-            padding: 3px;
-            transition: all 0.2s ease;
+            padding: 2px;
+            transition: all 0.2s;
             background: #fff;
-            position: relative;
         }
 
         .tpl-thumb.active {
             border-color: var(--primary);
             transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(124, 58, 237, 0.2);
         }
 
         .tpl-preview-box {
             width: 100%;
             height: 100%;
-            border-radius: 8px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.85rem;
+            font-size: 0.72rem;
             font-weight: 600;
-            overflow: hidden;
         }
 
-        /* Thumbnail Styles */
         .thumb-ribbon {
-            background: repeating-linear-gradient(135deg, #dc2626 0 5px, #fff 5px 10px, #1e3a8a 10px 15px, #fff 15px 20px);
-            padding: 4px;
+            background: repeating-linear-gradient(135deg, #dc2626 0 4px, #fff 4px 8px, #1e3a8a 8px 12px, #fff 12px 16px);
+            padding: 3px;
         }
         .thumb-ribbon span {
             background: #fff;
@@ -142,167 +152,136 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 4px;
+            border-radius: 3px;
             color: #1e3a8a;
         }
-
-        .thumb-vintage {
-            background: radial-gradient(circle, #f5e6c8 30%, #d4b886 100%);
-            color: #5c3a21;
-        }
-
-        .thumb-curve {
-            background: #e5e5e0;
-            color: #334155;
-            font-family: 'Galada', cursive;
-            font-size: 1rem;
-        }
-
+        .thumb-vintage { background: #ead2a8; color: #5c3a21; }
+        .thumb-curve { background: #f1f0ec; color: #334155; }
         .thumb-margin {
-            background: repeating-linear-gradient(#ffffff 0px, #ffffff 10px, #cbd5e1 11px);
+            background: repeating-linear-gradient(#ffffff 0px, #ffffff 8px, #cbd5e1 9px);
             color: #334155;
             position: relative;
         }
         .thumb-margin::before {
             content: '';
             position: absolute;
-            left: 12px;
+            left: 9px;
             top: 0;
             bottom: 0;
             width: 1.5px;
             background: #f87171;
         }
 
-        /* --- Letter Paper Canvas --- */
+        /* Font Selector */
+        .font-select {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            max-width: 165px;
+        }
+        .font-select:focus { border-color: var(--primary); }
+
+        /* Form Layout */
+        #messageForm {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            gap: 10px;
+        }
+
+        /* Letter Paper Canvas */
         .letter-paper {
             position: relative;
             border-radius: 12px;
-            min-height: 230px;
-            transition: all 0.3s ease;
-            margin-bottom: 18px;
+            flex: 1;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
             overflow: hidden;
+            transition: all 0.25s ease;
         }
 
         .letter-inner {
             position: relative;
-            width: 100%;
-            height: 100%;
-            min-height: 230px;
-            padding: 20px 22px 42px;
+            flex: 1;
+            padding: 16px 18px 34px;
             display: flex;
             flex-direction: column;
+            min-height: 0;
         }
 
         .letter-paper textarea {
             width: 100%;
             flex: 1;
-            min-height: 155px;
             border: none;
             background: transparent;
             resize: none;
             outline: none;
-            font-family: inherit;
             font-size: 1.05rem;
-            line-height: 1.75;
-            z-index: 2;
-        }
-
-        /* Postal Stamp & Footer inside paper */
-        .postal-stamp {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            width: 52px;
-            height: 52px;
-            border: 2px double rgba(100, 116, 139, 0.35);
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.55rem;
-            font-weight: 700;
-            color: rgba(100, 116, 139, 0.45);
-            transform: rotate(12deg);
-            pointer-events: none;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            line-height: 1.7;
+            overflow-y: auto;
         }
 
         .paper-brand {
             position: absolute;
-            bottom: 12px;
-            left: 20px;
-            font-size: 0.78rem;
+            bottom: 9px;
+            left: 16px;
+            font-size: 0.72rem;
             font-weight: 600;
             opacity: 0.65;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             pointer-events: none;
+            font-family: 'Hind Siliguri', sans-serif;
         }
 
-        /* Template 1: Ribbon Border */
+        /* 4 Templates */
         .tpl-ribbon {
-            background: repeating-linear-gradient(
-                135deg,
-                #dc2626 0px, #dc2626 10px,
-                #ffffff 10px, #ffffff 20px,
-                #1e3a8a 20px, #1e3a8a 30px,
-                #ffffff 30px, #ffffff 40px
-            );
-            padding: 7px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            background: repeating-linear-gradient(135deg, #dc2626 0 9px, #ffffff 9px 18px, #1e3a8a 18px 27px, #ffffff 27px 36px);
+            padding: 6px;
         }
         .tpl-ribbon .letter-inner {
-            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            background: #ffffff;
             border-radius: 7px;
             color: #1e293b;
         }
-        .tpl-ribbon textarea::placeholder { color: #94a3b8; font-style: italic; }
 
-        /* Template 2: Vintage Page */
         .tpl-vintage {
-            background: radial-gradient(circle at center, #fbf0d9 20%, #e6cfa3 85%, #cfa96e 100%);
-            border: 1px solid #c8a265;
-            box-shadow: inset 0 0 35px rgba(139, 90, 43, 0.22);
+            background: #f5e6c8;
+            border: 1.5px solid #cfa96e;
+            box-shadow: inset 0 0 28px rgba(139, 90, 43, 0.2);
         }
-        .tpl-vintage .letter-inner {
-            color: #4a2c11;
-        }
-        .tpl-vintage textarea::placeholder { color: #8c6239; font-style: italic; }
-        .tpl-vintage .postal-stamp { border-color: rgba(120, 72, 30, 0.35); color: rgba(120, 72, 30, 0.5); }
+        .tpl-vintage .letter-inner { color: #4a2c11; }
 
-        /* Template 3: Paper Curve / Texture */
         .tpl-curve {
-            background: #f3f2ee;
+            background: #f4f3ef;
             border: 1px solid #dcdad3;
-            box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.18);
         }
         .tpl-curve::after {
             content: '';
             position: absolute;
             bottom: 0;
             right: 0;
-            width: 36px;
-            height: 36px;
+            width: 30px;
+            height: 30px;
             background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.08) 52%, #e2e0d8 60%);
             border-top-left-radius: 8px;
-            pointer-events: none;
         }
-        .tpl-curve .letter-inner {
-            color: #1e293b;
-        }
+        .tpl-curve .letter-inner { color: #1e293b; }
 
-        /* Template 4: Margin Notebook Page */
         .tpl-margin {
             background-color: #ffffff;
-            background-image: repeating-linear-gradient(
-                transparent 0px,
-                transparent 31px,
-                #cbd5e1 32px
-            );
-            background-position: 0 18px;
+            background-image: repeating-linear-gradient(transparent 0px, transparent 29px, #cbd5e1 30px);
+            background-position: 0 14px;
             border: 1px solid #cbd5e1;
         }
         .tpl-margin::before {
@@ -310,192 +289,172 @@
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 38px;
+            left: 34px;
             width: 2px;
             background-color: rgba(239, 68, 68, 0.45);
-            z-index: 1;
         }
-        .tpl-margin .letter-inner {
-            padding-left: 50px;
-            color: #0f172a;
-        }
-        .tpl-margin .paper-brand {
-            left: 50px;
-        }
+        .tpl-margin .letter-inner { padding-left: 44px; color: #0f172a; }
+        .tpl-margin .paper-brand { left: 44px; }
 
-        /* Sender Optional Fields */
+        /* Font Classes */
+        .font-aloukik { font-family: 'Ekushey Aloukik', 'Hind Siliguri', sans-serif; font-size: 1.15rem !important; }
+        .font-hind { font-family: 'Hind Siliguri', sans-serif; }
+        .font-galada { font-family: 'Galada', cursive; font-size: 1.12rem !important; }
+        .font-atma { font-family: 'Atma', cursive; }
+        .font-serif-bn { font-family: 'Noto Serif Bengali', serif; }
+        .font-caveat { font-family: 'Caveat', cursive; font-size: 1.25rem !important; }
+        .font-dancing { font-family: 'Dancing Script', cursive; font-size: 1.2rem !important; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+
+        /* Name & Email Row */
         .sender-fields {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
-        .field-box label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .field-box input {
+        .sender-fields input {
             width: 100%;
-            padding: 10px 12px;
+            padding: 9px 12px;
             border: 1px solid var(--border-light);
             border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.92rem;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 0.88rem;
             color: var(--text-main);
             background: #f8fafc;
             outline: none;
-            transition: border-color 0.2s, background 0.2s;
         }
+        .sender-fields input:focus { border-color: var(--primary); background: #ffffff; }
 
-        .field-box input:focus {
-            border-color: var(--primary);
-            background: #ffffff;
-        }
-
-        /* Bottom Bar */
-        .action-footer {
+        /* Centered Send Button */
+        .btn-center-wrap {
             display: flex;
+            justify-content: center;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 6px;
-        }
-
-        .char-counter {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 500;
+            flex-shrink: 0;
+            padding-top: 2px;
         }
 
         .send-btn {
             background: var(--primary);
             color: #ffffff;
             border: none;
-            padding: 12px 24px;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 0.98rem;
+            padding: 11px 32px;
+            border-radius: 50px;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             transition: all 0.2s;
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
         }
 
         .send-btn:hover:not(:disabled) {
             background: var(--primary-hover);
             transform: translateY(-1px);
         }
+        .send-btn:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
 
-        .send-btn:disabled {
-            background: #94a3b8;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        #statusMessage {
-            margin-top: 14px;
-            text-align: center;
-            font-size: 0.9rem;
+        /* Toast Feedback */
+        #statusToast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.88rem;
             font-weight: 500;
-            padding: 10px;
-            border-radius: 10px;
+            z-index: 999;
             display: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         }
-        .success { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
-        .error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-
-        @media (max-width: 480px) {
-            .sender-fields {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-            .main-card {
-                padding: 16px;
-            }
-            .tpl-thumb {
-                width: 58px;
-                height: 58px;
-            }
-        }
+        .toast-success { background: #10b981; color: white; }
+        .toast-error { background: #ef4444; color: white; }
     </style>
 </head>
 <body>
 
-    <div class="wrapper">
+    <div id="statusToast"></div>
+
+    <div class="app-shell">
         <!-- Profile Header -->
         <div class="profile-header">
-            <div class="avatar">T</div>
+            <img src="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg" alt="Tanjid Shuvro" class="avatar">
             <div class="profile-info">
-                <h1>Tanjid Shuvro!</h1>
-                <p>Send me a SMS</p>
+                <h1>Tanjid Shuvro</h1>
+                <p>Send me a letter</p>
             </div>
         </div>
 
         <!-- Main Card -->
         <div class="main-card">
-            <!-- 4 Template Options -->
-            <div class="template-selector">
-                <div class="tpl-thumb active" data-tpl="ribbon" onclick="selectTemplate('ribbon', this)" title="Airmail Ribbon">
-                    <div class="tpl-preview-box thumb-ribbon"><span>চিঠি</span></div>
+            <div class="design-toolbar">
+                <!-- 4 Paper Templates -->
+                <div class="template-selector">
+                    <div class="tpl-thumb active" data-tpl="ribbon" onclick="selectTemplate('ribbon', this)" title="Ribbon Border">
+                        <div class="tpl-preview-box thumb-ribbon"><span>চিঠি</span></div>
+                    </div>
+                    <div class="tpl-thumb" data-tpl="vintage" onclick="selectTemplate('vintage', this)" title="Vintage Page">
+                        <div class="tpl-preview-box thumb-vintage">চিঠি</div>
+                    </div>
+                    <div class="tpl-thumb" data-tpl="curve" onclick="selectTemplate('curve', this)" title="Paper Curve">
+                        <div class="tpl-preview-box thumb-curve">চিঠি</div>
+                    </div>
+                    <div class="tpl-thumb" data-tpl="margin" onclick="selectTemplate('margin', this)" title="Margin Page">
+                        <div class="tpl-preview-box thumb-margin">চিঠি</div>
+                    </div>
                 </div>
-                <div class="tpl-thumb" data-tpl="vintage" onclick="selectTemplate('vintage', this)" title="Vintage Page">
-                    <div class="tpl-preview-box thumb-vintage">চিঠি</div>
-                </div>
-                <div class="tpl-thumb" data-tpl="curve" onclick="selectTemplate('curve', this)" title="Paper Curve">
-                    <div class="tpl-preview-box thumb-curve">চিঠি</div>
-                </div>
-                <div class="tpl-thumb" data-tpl="margin" onclick="selectTemplate('margin', this)" title="Margin Page">
-                    <div class="tpl-preview-box thumb-margin">চিঠি</div>
-                </div>
+
+                <!-- Font Selector (বাংলা ও ইংরেজি) -->
+                <select id="fontSelector" class="font-select" onchange="changeFont(this.value)" title="ফন্ট পরিবর্তন করুন">
+                    <optgroup label="বাংলা ফন্ট">
+                        <option value="hind">হিন্দ শিলিগুরি (Default)</option>
+                        <option value="aloukik">একুশে অলৌকিক</option>
+                        <option value="galada">গালাদা (Handwritten)</option>
+                        <option value="atma">আত্মা (Artistic)</option>
+                        <option value="serif-bn">সাহিত্যিক (Serif)</option>
+                    </optgroup>
+                    <optgroup label="English Fonts">
+                        <option value="caveat">Caveat (Handwritten)</option>
+                        <option value="dancing">Dancing Script</option>
+                        <option value="playfair">Playfair Serif</option>
+                    </optgroup>
+                </select>
             </div>
 
             <form id="messageForm">
                 <input type="hidden" id="selectedTemplate" name="template" value="ribbon">
+                <input type="hidden" id="selectedFont" name="font" value="hind">
 
-                <!-- Letter Paper Canvas -->
+                <!-- Letter Canvas -->
                 <div id="paperCanvas" class="letter-paper tpl-ribbon">
                     <div class="letter-inner">
-                        <div class="postal-stamp">
-                            <span>Post</span>
-                            <span>Mail</span>
-                        </div>
-                        <textarea id="message" name="message" maxlength="600" required placeholder="এখানে লিখুন..."></textarea>
+                        <textarea id="message" name="message" class="font-hind" required placeholder="এখানে আপনার চিঠি লিখুন..."></textarea>
                         <div class="paper-brand">
-                            <i class="fas fa-feather-alt"></i> চিঠি 
+                            <i class="fas fa-feather-alt"></i> উড়ো চিঠি • Tanjid Shuvro
                         </div>
                     </div>
                 </div>
 
                 <!-- Name & Email Fields -->
                 <div class="sender-fields">
-                    <div class="field-box">
-                        <label for="name">আপনার নাম</label>
-                        <input type="text" id="name" name="name" required placeholder="নাম বা ছদ্মনাম">
-                    </div>
-                    <div class="field-box">
-                        <label for="email">ইমেইল (ঐচ্ছিক)</label>
-                        <input type="email" id="email" name="email" placeholder="example@mail.com">
-                    </div>
+                    <input type="text" id="name" name="name" required placeholder="আপনার নাম">
+                    <input type="email" id="email" name="email" placeholder="ইমেইল (ঐচ্ছিক)">
                 </div>
 
-                <!-- Footer: Character Left & Send Button -->
-                <div class="action-footer">
-                    <span class="char-counter"><span id="charLeft">600</span> left</span>
+                <!-- Centered Send Button -->
+                <div class="btn-center-wrap">
                     <button type="submit" id="submitBtn" class="send-btn">
                         <i class="fas fa-paper-plane"></i>
                         <span class="btn-text">Send letter</span>
                     </button>
                 </div>
-
-                <div id="statusMessage"></div>
             </form>
         </div>
     </div>
@@ -503,63 +462,57 @@
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZynAjWJGT0SQXS2WpiftLDmqwwJFuXTiAwXAUYexKzdBkeyVWf8l076MJP-HP2Lnt/exec';
 
-        const messageInput = document.getElementById('message');
-        const charLeftSpan = document.getElementById('charLeft');
         const paperCanvas = document.getElementById('paperCanvas');
+        const messageBox = document.getElementById('message');
         const selectedTemplateInput = document.getElementById('selectedTemplate');
+        const selectedFontInput = document.getElementById('selectedFont');
 
-        // Character Counter
-        messageInput.addEventListener('input', () => {
-            const remaining = 600 - messageInput.value.length;
-            charLeftSpan.textContent = remaining;
-        });
-
-        // Switch Paper Template
-        function selectTemplate(tplName, element) {
-            document.querySelectorAll('.tpl-thumb').forEach(el => el.classList.remove('active'));
-            element.classList.add('active');
-            
+        function selectTemplate(tplName, el) {
+            document.querySelectorAll('.tpl-thumb').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
             paperCanvas.className = `letter-paper tpl-${tplName}`;
             selectedTemplateInput.value = tplName;
         }
 
-        // Form Submission
+        function changeFont(fontKey) {
+            messageBox.className = `font-${fontKey}`;
+            selectedFontInput.value = fontKey;
+        }
+
+        function showToast(text, type) {
+            const toast = document.getElementById('statusToast');
+            toast.textContent = text;
+            toast.className = type === 'success' ? 'toast-success' : 'toast-error';
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 4000);
+        }
+
         const form = document.getElementById('messageForm');
         const submitBtn = document.getElementById('submitBtn');
         const btnText = document.querySelector('.btn-text');
-        const statusMessage = document.getElementById('statusMessage');
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
             submitBtn.disabled = true;
             btnText.textContent = 'পাঠানো হচ্ছে...';
-            statusMessage.style.display = 'none';
-
-            const formData = new FormData(form);
 
             try {
                 await fetch(SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
-                    body: formData
+                    body: new FormData(form)
                 });
 
-                statusMessage.textContent = 'আপনার চিঠি সফলভাবে পৌঁছে গেছে!';
-                statusMessage.className = 'success';
-                statusMessage.style.display = 'block';
-                
+                showToast('আপনার চিঠি সফলভাবে পাঠানো হয়েছে!', 'success');
                 form.reset();
-                charLeftSpan.textContent = '600';
                 selectTemplate('ribbon', document.querySelector('[data-tpl="ribbon"]'));
-            } catch (error) {
-                statusMessage.textContent = 'দুঃখিত, কানেকশনে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
-                statusMessage.className = 'error';
-                statusMessage.style.display = 'block';
+                changeFont('hind');
+                document.getElementById('fontSelector').value = 'hind';
+            } catch (err) {
+                showToast('সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।', 'error');
             } finally {
                 submitBtn.disabled = false;
                 btnText.textContent = 'Send letter';
-                setTimeout(() => { statusMessage.style.display = 'none'; }, 5000);
             }
         });
     </script>
