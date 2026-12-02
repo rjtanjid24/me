@@ -1,0 +1,15 @@
+{
+  "name": "Tanjid Shuvro Letters",
+  "short_name": "Letters",
+  "start_url": "./dashboard.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
