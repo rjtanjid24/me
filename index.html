@@ -33,6 +33,129 @@
     <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
 
+    <style>
+        /* Prevent newspaper logos and names from overlapping on mobile */
+        .author-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .author-card .logo-box {
+            width: 100%;
+            min-height: 54px;
+            max-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .author-card .logo-box img {
+            max-width: 100%;
+            max-height: 48px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .author-card .name {
+            display: block;
+            width: 100%;
+            line-height: 1.35;
+            word-break: break-word;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Improved footer spacing and layout */
+        .footer {
+            padding: 52px 0 36px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr auto 1fr;
+            gap: 28px 36px;
+            align-items: center;
+        }
+        .footer .tagline {
+            margin: 6px 0 16px;
+            opacity: 0.8;
+        }
+        .footer .social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .footer .social a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .footer .social a:hover {
+            transform: translateY(-2px);
+        }
+        .footer .quick {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .footer .quick a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .footer .quick a:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        .footer .copy {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.92rem;
+        }
+        .footer .footer-legal-link {
+            display: inline-block;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            opacity: 0.9;
+        }
+        .footer .footer-legal-link:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .author-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 22px;
+            }
+            .footer .social,
+            .footer .quick,
+            .footer .copy {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -136,14 +259,14 @@
                         <div class="achieve-icon ic-blue"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
                         <div>
                             <h5>সাংবাদিকতা ও লেখালেখি</h5>
-                            <p>বিভাগীয় প্রধান, <strong>সাহিত্য সকাল, দৈনিক আলোকিত সকাল</strong>। এছাড়া ইত্তেফাক, যুগান্তর, কালের কণ্ঠ, খবরের কাগজ, প্রতিদিনের বাংলাদেশ, প্রতিদিনের সংবাদ, আলোকিত বাংলাদেশ,  দৈনিক আমার দেশ, জাগো নিউজ, ঢাকা মেইল ও সারাবাংলায় নিয়মিত কন্ট্রিবিউটর।</p>
+                            <p>বিভাগীয় প্রধান, <strong>সাহিত্য সকাল, দৈনিক আলোকিত সকাল</strong>। এছাড়া ইত্তেফাক, যুগান্তর, কালের কণ্ঠ, খবরের কাগজ, প্রতিদিনের বাংলাদেশ, প্রতিদিনের সংবাদ, আলোকিত বাংলাদেশ, দৈনিক আমার দেশ, জাগো নিউজ, ঢাকা মেইল ও সারাবাংলায় নিয়মিত কন্ট্রিবিউটর।</p>
                         </div>
                     </div>
                     <div class="achieve-item">
                         <div class="achieve-icon ic-teal"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
                         <div>
                             <h5>উদ্যোগ ও ব্যবস্থাপনা</h5>
-                            <p>পরিচালক, <strong>ফুলবাড়ীয়া আইসিটি ট্রেনিং ইন্সটিটিউট</strong>। সহ-প্রতিষ্ঠাতা, <strong>ই-বই বিতান</strong>। ক্রিয়েটিভ লিড, <strong>RST Multimedia</strong>।</p>
+                            <p>পরিচালক, <strong>ফুলবাড়ীয়া আইসিটি ট্রেনিং ইন্সটিটিউট</strong>। সহ-প্রতিষ্ঠাতা, <strong>ই-বই বিতান</strong>। ক্রিয়েটিভ লিড, <strong>RST Multimedia</strong>।</p>
                         </div>
                     </div>
                     <div class="achieve-item">
@@ -185,7 +308,7 @@
                         <div class="venture-logo" aria-hidden="true">RST</div>
                         <h3>RST Multimedia</h3>
                         <span class="badge b-purple">উদ্যোগ</span>
-                        <p>কাস্টম ওয়ার্ডপ্রেস থিম, প্রিমিয়াম প্লাগিন ডেভেলপমেন্ট এবং সৃজনশীল ব্র্যান্ডিংয়ের মাধ্যমে পাবলিশার্স ও ব্র্যান্ডগুলোর ডিজিটাল প্ল্যাটফর্মকে আরও দৃষ্টিনন্দন ও কার্যকর করে তুলছে আরএসটি মাল্টিমিডিয়া।</p>
+                        <p>কাস্টম ওয়ার্ডপ্রেস থিম, প্রিমিয়াম প্লাগিন ডেভেলপমেন্ট এবং সৃজনশীল ব্র্যান্ডিংয়ের মাধ্যমে পাবলিশার্স ও ব্র্যান্ডগুলোর ডিজিটাল প্ল্যাটফর্মকে আরও দৃষ্টিনন্দন ও কার্যকর করে তুলছে আরএসটি মাল্টিমিডিয়া।</p>
                         <a class="more" href="https://rstmultimedia.sites.bd/" target="_blank" rel="noopener">ভিজিট করুন <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </article>
                 </div>
@@ -253,7 +376,7 @@
                         <span class="name">সারাবাংলা</span>
                         <span class="cta">লেখা দেখুন <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
                     </a>
-                     <a class="author-card featured reveal" href="https://www.dailyamardesh.com/author/%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BF%E0%A6%A6-%E0%A6%B6%E0%A7%81%E0%A6%AD%E0%A7%8D%E0%A6%B0" target="_blank" rel="noopener" aria-label="দৈনিক আমার দেশে তানজিদ শুভ্রর লেখক প্রোফাইল">
+                    <a class="author-card featured reveal" href="https://www.dailyamardesh.com/author/%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BF%E0%A6%A6-%E0%A6%B6%E0%A7%81%E0%A6%AD%E0%A7%8D%E0%A6%B0" target="_blank" rel="noopener" aria-label="দৈনিক আমার দেশে তানজিদ শুভ্রর লেখক প্রোফাইল">
                         <div class="logo-box"><img src="https://images.dailyamardesh.com/ad/amardesh-shadhinotar-kotha-bole.jpg" alt="দৈনিক আমার দেশ" loading="lazy" data-fallback="দৈনিক আমার দেশ"></div>
                         <span class="name">দৈনিক আমার দেশ</span>
                         <span class="cta">লেখক প্রোফাইল <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
@@ -340,6 +463,15 @@
                 <p class="sub-lead reveal">আগের সেশনগুলো নিয়ে প্রশিক্ষণার্থীদের কথা</p>
 
                 <div class="feedback-grid">
+                    <div class="fb-col reveal">
+                        <h3>কেন লিখব, কী লিখবো, কীভাবে লিখবো?</h3>
+                        <div class="fb-meta">
+                            <span><i class="fa-solid fa-tag" aria-hidden="true"></i>লেখালেখি বিষয়ক কর্মশালা • ২৯ অক্টোবর ২০২৬</span>
+                            <span><i class="fa-solid fa-building" aria-hidden="true"></i>আয়োজনে: বাংলাদেশ তরুণ কলাম লেখক ফোরাম, গোবিপ্রবি শাখা</span>
+                        </div>
+                        <blockquote class="quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i>আসসালামু আলাইকুম ভাই। আজকের সেশনটি অসাধারণ ছিল ভাই। সেরা ছিল, অনেক কিছু শিখতে পেরেছি।<footer>নায়িমা আখতার <span style="opacity:0.75;font-weight:400;">— যুগ্ম সাধারণ সম্পাদক, বাংলাদেশ তরুণ কলাম লেখক ফোরাম, গোবিপ্রবি শাখা</span></footer></blockquote>
+                    </div>
+
                     <div class="fb-col reveal">
                         <div class="fb-banner"><img src="https://rjtanjid24.github.io/me/images/btclf_campus%20feature%20banner.jpg" alt="ক্যাম্পাসের গল্প বুনন কর্মশালার ব্যানার" loading="lazy"></div>
                         <h3>ক্যাম্পাসের গল্প বুনন</h3>
@@ -467,6 +599,7 @@
             </div>
             <div class="copy">
                 <p>© <span id="year">২০২৬</span> তানজিদ শুভ্র। সর্বস্বত্ব সংরক্ষিত</p>
+                <p><a class="footer-legal-link" href="/legal">Privacy &amp; Terms</a></p>
                 <p>Designed by <a href="https://facebook.com/RJTanjid24" target="_blank" rel="noopener">RJ Tanjid</a></p>
             </div>
         </div>
@@ -517,12 +650,11 @@
             </div>
 
             <div class="link-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
-    <a class="link-item" href="mailto:hello@tanjidshuvro.pro.bd"><i class="fa-solid fa-envelope c-ad" aria-hidden="true"></i> Email</a>
-    <button type="button" class="link-item" aria-label="Copy email address" onclick="navigator.clipboard.writeText('hello@tanjidshuvro.pro.bd').then(function(){var s=this.querySelector('span');s.textContent='Copied!';setTimeout(function(){s.textContent='Copy'},1500)}.bind(this))"><i class="fa-regular fa-copy c-gh" aria-hidden="true"></i> <span>Copy</span></button>
-    <a class="link-item" href="https://tanjidshuvro.pro.bd/sms" target="_blank" rel="noopener"><i class="fa-solid fa-paper-plane c-in" aria-hidden="true"></i> Anonymous</a>
-    <a class="link-item" href="https://tanjidshuvro.pro.bd/sms" target="_blank" rel="noopener"><i class="fa-solid fa-comment-sms c-be" aria-hidden="true"></i> SMS</a>
-</div>
-</div>
+                <a class="link-item" href="mailto:hello@tanjidshuvro.pro.bd"><i class="fa-solid fa-envelope c-ad" aria-hidden="true"></i> Email</a>
+                <button type="button" class="link-item" aria-label="Copy email address" onclick="navigator.clipboard.writeText('hello@tanjidshuvro.pro.bd').then(function(){var s=this.querySelector('span');s.textContent='Copied!';setTimeout(function(){s.textContent='Copy'},1500)}.bind(this))"><i class="fa-regular fa-copy c-gh" aria-hidden="true"></i> <span>Copy</span></button>
+                <a class="link-item" href="https://tanjidshuvro.pro.bd/sms" target="_blank" rel="noopener"><i class="fa-solid fa-paper-plane c-in" aria-hidden="true"></i> Anonymous</a>
+                <a class="link-item" href="https://tanjidshuvro.pro.bd/sms" target="_blank" rel="noopener"><i class="fa-solid fa-comment-sms c-be" aria-hidden="true"></i> SMS</a>
+            </div>
         </div>
     </dialog>
 
