@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>তানজিদ শুভ্র — চিঠি পাঠান</title>
-    <meta name="description" content="তানজিদ শুভ্র-কে আপনার অনুভূতি, মতামত বা যেকোনো বার্তা পাঠান সুন্দর চিঠির পাতায়।">
+    <meta name="description" content="তানজিদ শুভ্র-কে আপনার অনুভূতি, মতামত বা যেকোনো বার্তা পাঠান সুন্দর চিঠির পাতায়।">
 
     <!-- Browser Tab Icon (Favicon & Apple Touch Icon) -->
     <link rel="icon" type="image/jpeg" href="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
     <link rel="shortcut icon" type="image/jpeg" href="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
     <link rel="apple-touch-icon" href="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
 
-    <!-- Open Graph / Social Media Share Preview (Facebook, Messenger, WhatsApp, LinkedIn) -->
+    <!-- Open Graph / Social Media Share Preview -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="উড়ো চিঠি • তানজিদ শুভ্র">
+    <meta property="og:site_name" content="উড়ো চিঠি • তানজিদ শুভ্র">
     <meta property="og:url" content="https://tanjidshuvro.pro.bd/sms/">
     <meta property="og:title" content="তানজিদ শুভ্র — চিঠি পাঠান">
-    <meta property="og:description" content="আপনার মনের কথা, মতামত বা যেকোনো বার্তা সুন্দর কাগজে লিখে পাঠিয়ে দিন।">
+    <meta property="og:description" content="আপনার মনের কথা, মতামত বা যেকোনো বার্তা সুন্দর কাগজে লিখে পাঠিয়ে দিন।">
     <meta property="og:image" content="https://tanjidshuvro.pro.bd/assets/images/gallery/tsms.jpg">
     <meta property="og:image:secure_url" content="https://tanjidshuvro.pro.bd/assets/images/gallery/tsms.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -25,13 +25,12 @@
     <!-- Twitter / X Card Preview -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://tanjidshuvro.pro.bd/sms/">
-    <meta name="twitter:title" content="তানজিদ শুভ্র — আমাকে একটি চিঠি পাঠান">
-    <meta name="twitter:description" content="আপনার মনের কথা, মতামত বা যেকোনো বার্তা সুন্দর কাগজে লিখে পাঠিয়ে দিন।">
+    <meta name="twitter:title" content="তানজিদ শুভ্র — একটি চিঠি পাঠান">
+    <meta name="twitter:description" content="আপনার মনের কথা, মতামত বা যেকোনো বার্তা সুন্দর কাগজে লিখে পাঠিয়ে দিন।">
     <meta name="twitter:image" content="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- বাংলা ও ইংরেজি অফিশিয়াল ও হ্যান্ডরাইটিং ফন্ট -->
     <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
     <link href="https://fonts.maateen.me/ekushey-aloukik/font.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -54,9 +53,8 @@
         }
 
         html, body {
-            height: 100dvh;
+            min-height: 100dvh;
             width: 100%;
-            overflow: hidden;
             font-family: 'Hind Siliguri', 'Inter', sans-serif;
             background-color: var(--bg-page);
             background-image: radial-gradient(circle at top right, #f3e8ff 0%, transparent 45%),
@@ -68,7 +66,6 @@
             padding: 14px;
         }
 
-        /* স্ট্যান্ডার্ড মাঝারি কন্টেইনার */
         .wrapper {
             width: 100%;
             max-width: 440px;
@@ -77,12 +74,18 @@
             gap: 12px;
         }
 
-        /* গোলাকার প্রোফাইল ছবি ও বাংলা নাম */
         .profile-header {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: space-between;
+            gap: 10px;
             padding: 0 4px;
+        }
+
+        .profile-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .avatar {
@@ -107,7 +110,29 @@
             color: var(--text-muted);
         }
 
-        /* মেইন কার্ড (স্বাভাবিক কম্প্যাক্ট সাইজ) */
+        .privacy-trigger {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            flex-shrink: 0;
+        }
+
+        .privacy-trigger:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
         .main-card {
             background: var(--card-bg);
             border: 1px solid var(--border-light);
@@ -122,7 +147,6 @@
             gap: 11px;
         }
 
-        /* ১. শুরুতে নাম ও ইমেইল দুই লাইনে */
         .sender-fields {
             display: flex;
             flex-direction: column;
@@ -147,7 +171,6 @@
             background: #ffffff;
         }
 
-        /* ২. এরপর চিঠির টেমপ্লেট বাছাই */
         .template-selector {
             display: flex;
             justify-content: center;
@@ -214,7 +237,6 @@
             background: #f87171;
         }
 
-        /* ৩. স্ট্যান্ডার্ড সাইজের চিঠি লেখার বক্স */
         .letter-paper {
             position: relative;
             border-radius: 12px;
@@ -258,7 +280,6 @@
             font-family: 'Hind Siliguri', sans-serif;
         }
 
-        /* ৪টি পেপার টেমপ্লেট */
         .tpl-ribbon {
             background: repeating-linear-gradient(135deg, #dc2626 0 9px, #ffffff 9px 18px, #1e3a8a 18px 27px, #ffffff 27px 36px);
             padding: 6px;
@@ -310,7 +331,6 @@
         .tpl-margin .letter-inner { padding-left: 42px; color: #0f172a; }
         .tpl-margin .paper-brand { left: 42px; }
 
-        /* ৪. লেখার নিচে ফন্ট ড্রপডাউন */
         .font-select {
             width: 100%;
             padding: 9px 12px;
@@ -324,7 +344,6 @@
         }
         .font-select:focus { border-color: var(--primary); background: #ffffff; }
 
-        /* ফন্ট ক্লাসসমূহ */
         .font-aloukik { font-family: 'Ekushey Aloukik', 'Hind Siliguri', sans-serif; font-size: 1.12rem !important; }
         .font-hind { font-family: 'Hind Siliguri', sans-serif; }
         .font-galada { font-family: 'Galada', cursive; font-size: 1.08rem !important; }
@@ -334,7 +353,6 @@
         .font-dancing { font-family: 'Dancing Script', cursive; font-size: 1.18rem !important; }
         .font-playfair { font-family: 'Playfair Display', serif; }
 
-        /* ৫. সেন্টার অ্যালাইনমেন্টে বাটন */
         .btn-center-wrap {
             display: flex;
             justify-content: center;
@@ -365,7 +383,119 @@
         }
         .send-btn:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
 
-        /* টোস্ট নোটিফিকেশন */
+        /* Privacy Popup Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 390px;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+            animation: modalFadeIn 0.18s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-close {
+            background: #f1f5f9;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .modal-body p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .modal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .modal-link-btn {
+            flex: 1 1 auto;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .modal-link-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .modal-link-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .modal-link-secondary {
+            background: #f8fafc;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+        }
+
+        .modal-link-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Toast Notification */
         #statusToast {
             position: fixed;
             top: 16px;
@@ -375,7 +505,7 @@
             border-radius: 50px;
             font-size: 0.86rem;
             font-weight: 500;
-            z-index: 999;
+            z-index: 1100;
             display: none;
             box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         }
@@ -388,28 +518,32 @@
     <div id="statusToast"></div>
 
     <div class="wrapper">
-        <!-- গোলাকার প্রোফাইল পিকচার ও বাংলা নাম -->
+        <!-- প্রোফাইল হেডার ও প্রাইভেসি বাটন -->
         <div class="profile-header">
-            <img src="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg" alt="তানজিদ শুভ্র" class="avatar">
-            <div class="profile-info">
-                <h1>তানজিদ শুভ্র</h1>
-                <p>আপনার বার্তা পাঠান</p>
+            <div class="profile-left">
+                <img src="https://tanjidshuvro.pro.bd/assets/images/gallery/20240503_163901.jpg" alt="তানজিদ শুভ্র" class="avatar">
+                <div class="profile-info">
+                    <h1>তানজিদ শুভ্র</h1>
+                    <p>আপনার বার্তা পাঠান</p>
+                </div>
             </div>
+            <button type="button" class="privacy-trigger" onclick="openPrivacyModal()" aria-label="Privacy Policy">
+                <i class="fas fa-shield-alt"></i>
+                <span>Privacy</span>
+            </button>
         </div>
 
-        <!-- স্ট্যান্ডার্ড মেইন কার্ড -->
+        <!-- মেইন কার্ড -->
         <div class="main-card">
             <form id="messageForm">
                 <input type="hidden" id="selectedTemplate" name="template" value="ribbon">
                 <input type="hidden" id="selectedFont" name="font" value="hind">
 
-                <!-- ১. শুরুতে নাম, ইমেইল দুই লাইনে -->
                 <div class="sender-fields">
                     <input type="text" id="name" name="name" required placeholder="আপনার নাম/ছদ্মনাম">
                     <input type="email" id="email" name="email" placeholder="ইমেইল এড্রেস (ঐচ্ছিক)">
                 </div>
 
-                <!-- ২. এরপর চিঠির টেমপ্লেট বাছাই -->
                 <div class="template-selector">
                     <div class="tpl-thumb active" data-tpl="ribbon" onclick="selectTemplate('ribbon', this)" title="Ribbon Border">
                         <div class="tpl-preview-box thumb-ribbon"><span>চিঠি</span></div>
@@ -425,17 +559,15 @@
                     </div>
                 </div>
 
-                <!-- ৩. মাঝারি স্ট্যান্ডার্ড সাইজের লেখার বক্স -->
                 <div id="paperCanvas" class="letter-paper tpl-ribbon">
                     <div class="letter-inner">
                         <textarea id="message" name="message" class="font-hind" required placeholder="এখানে আপনার চিঠি লিখুন..."></textarea>
                         <div class="paper-brand">
-                            <i class="fas fa-feather-alt"></i> উড়ো চিঠি • তানজিদ শুভ্র
+                            <i class="fas fa-feather-alt"></i> উড়ো চিঠি • তানজিদ শুভ্র
                         </div>
                     </div>
                 </div>
 
-                <!-- ৪. লেখার নিচে ফন্ট ড্রপডাউন -->
                 <select id="fontSelector" class="font-select font-hind" onchange="changeFont(this.value)">
                     <option value="hind" style="font-family: 'Hind Siliguri', sans-serif;">Hind Siliguri</option>
                     <option value="aloukik" style="font-family: 'Ekushey Aloukik', sans-serif;">Ekushey Aloukik</option>
@@ -447,7 +579,6 @@
                     <option value="playfair" style="font-family: 'Playfair Display', serif;">Playfair Display</option>
                 </select>
 
-                <!-- ৫. সেন্টার অ্যালাইনমেন্টে সেন্ড বাটন -->
                 <div class="btn-center-wrap">
                     <button type="submit" id="submitBtn" class="send-btn">
                         <i class="fas fa-paper-plane"></i>
@@ -455,6 +586,30 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Privacy Popup Modal -->
+    <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" onclick="handleBackdropClick(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="privacyModalTitle"><i class="fas fa-shield-alt" style="color: var(--primary); margin-right: 6px;"></i>Privacy &amp; Info</h2>
+                <button type="button" class="modal-close" onclick="closePrivacyModal()" aria-label="Close popup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>আপনার লেখা চিঠি, নাম বা ঐচ্ছিক ইমেইল শুধু বার্তাটি গ্রহণ ও পড়ার উদ্দেশ্যে সংরক্ষিত হয়। এগুলো কোনো তৃতীয় পক্ষের কাছে বিক্রি বা বিজ্ঞাপনের কাজে ব্যবহার করা হয় না। ছদ্মনাম ব্যবহার করতে পারেন।</p>
+                <p>বিস্তারিত নীতিমালা বা মূল পোর্টফোলিও দেখতে নিচের লিংকগুলো ব্যবহার করুন:</p>
+                <div class="modal-links">
+                    <a href="https://tanjidshuvro.pro.bd/" class="modal-link-btn modal-link-primary">
+                        <i class="fas fa-home"></i> Main Portfolio
+                    </a>
+                    <a href="https://tanjidshuvro.pro.bd/legal.html" class="modal-link-btn modal-link-secondary">
+                        Full Policy &amp; Terms
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -466,6 +621,7 @@
         const fontSelector = document.getElementById('fontSelector');
         const selectedTemplateInput = document.getElementById('selectedTemplate');
         const selectedFontInput = document.getElementById('selectedFont');
+        const privacyModal = document.getElementById('privacyModal');
 
         function selectTemplate(tplName, el) {
             document.querySelectorAll('.tpl-thumb').forEach(t => t.classList.remove('active'));
@@ -479,6 +635,26 @@
             fontSelector.className = `font-select font-${fontKey}`;
             selectedFontInput.value = fontKey;
         }
+
+        function openPrivacyModal() {
+            privacyModal.classList.add('open');
+        }
+
+        function closePrivacyModal() {
+            privacyModal.classList.remove('open');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target === privacyModal) {
+                closePrivacyModal();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && privacyModal.classList.contains('open')) {
+                closePrivacyModal();
+            }
+        });
 
         function showToast(text, type) {
             const toast = document.getElementById('statusToast');
@@ -504,13 +680,13 @@
                     body: new FormData(form)
                 });
 
-                showToast('আপনার চিঠি সফলভাবে পাঠানো হয়েছে!', 'success');
+                showToast('আপনার চিঠি সফলভাবে পাঠানো হয়েছে!', 'success');
                 form.reset();
                 selectTemplate('ribbon', document.querySelector('[data-tpl="ribbon"]'));
                 changeFont('hind');
                 fontSelector.value = 'hind';
             } catch (err) {
-                showToast('সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।', 'error');
+                showToast('সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।', 'error');
             } finally {
                 submitBtn.disabled = false;
                 btnText.textContent = 'Send letter';
