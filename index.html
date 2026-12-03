@@ -128,7 +128,7 @@
             text-decoration: underline;
         }
 
-        /* Compact 4-event feedback slider with square banner + 2 comment columns */
+        /* Feedback section: slider on mobile, large spacious layout on desktop */
         .fb-slider-wrap {
             position: relative;
             margin-top: 16px;
@@ -140,26 +140,28 @@
             background: #ffffff;
             border: 1px solid rgba(15, 23, 42, 0.08);
             border-radius: 16px;
-            padding: 18px;
+            padding: 14px;
             display: grid;
-            grid-template-columns: 164px 1fr;
-            gap: 18px;
+            grid-template-columns: 1fr;
+            gap: 14px;
             align-items: start;
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
         }
         .fb-square-side {
             display: flex;
-            flex-direction: column;
-            gap: 8px;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
         }
         .fb-square-box {
-            width: 140px;
-            height: 140px;
+            width: 96px;
+            height: 96px;
             border-radius: 12px;
             overflow: hidden;
             background: #f1f5f9;
             border: 1px solid rgba(15, 23, 42, 0.08);
             box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+            flex-shrink: 0;
         }
         .fb-square-box img {
             width: 100%;
@@ -168,25 +170,22 @@
             display: block;
         }
         .fb-event-title {
-            font-size: 0.94rem;
+            font-size: 0.95rem;
             font-weight: 700;
             color: #0f172a;
             line-height: 1.35;
             margin: 0;
         }
         .fb-event-org {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: #475569;
             line-height: 1.35;
-            margin: 0;
+            margin: 3px 0 0;
         }
         .fb-comments-two-col {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr;
             gap: 12px;
-        }
-        .fb-comments-two-col.single-comment {
-            grid-template-columns: minmax(0, 1fr);
         }
         .fb-comment-box {
             background: #f8fafc;
@@ -204,62 +203,88 @@
             font-weight: 700;
             color: #0f766e;
         }
-        @media (max-width: 720px) {
+
+        @media (min-width: 768px) {
+            .fb-swiper {
+                padding-bottom: 42px;
+            }
             .fb-slide-card {
-                grid-template-columns: 1fr;
-                padding: 14px;
-                gap: 14px;
+                padding: 26px;
+                grid-template-columns: 220px 1fr;
+                gap: 26px;
+                border-radius: 20px;
             }
             .fb-square-side {
-                flex-direction: row;
-                align-items: center;
+                flex-direction: column;
+                align-items: flex-start;
                 gap: 12px;
             }
             .fb-square-box {
-                width: 96px;
-                height: 96px;
-                flex-shrink: 0;
+                width: 220px;
+                height: 220px;
+                border-radius: 16px;
+            }
+            .fb-event-title {
+                font-size: 1.08rem;
+            }
+            .fb-event-org {
+                font-size: 0.88rem;
             }
             .fb-comments-two-col {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+            .fb-comments-two-col.single-comment {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .fb-comment-box {
+                padding: 18px 20px;
+                font-size: 0.98rem;
+                line-height: 1.7;
+                border-radius: 14px;
             }
         }
 
-        /* Mobile slideshow for testimonials while keeping desktop grid intact */
+        /* Awards: clean slider on mobile, original grid on desktop */
+        .awards-swiper-mobile {
+            display: none;
+        }
         @media (max-width: 767px) {
-            .t-grid {
-                display: flex !important;
-                flex-direction: row !important;
-                overflow-x: auto !important;
-                scroll-snap-type: x mandatory;
-                scroll-behavior: smooth;
-                gap: 14px !important;
-                padding-bottom: 10px;
-                -webkit-overflow-scrolling: touch;
+            .award-grid {
+                display: none !important;
             }
-            .t-grid .t-card {
-                flex: 0 0 88%;
-                min-width: 88%;
-                scroll-snap-align: center;
+            .awards-swiper-mobile {
+                display: block;
+                padding-bottom: 36px;
+            }
+            .awards-swiper-mobile .award {
+                margin: 0;
             }
         }
 
-        /* Mobile gallery center alignment + behind shadow */
+        /* Main gallery auto-slide centering & behind shadow on mobile */
         @media (max-width: 767px) {
-            .gallery-swiper {
-                padding: 14px 12px 38px !important;
+            #gallerySwiper {
+                padding: 12px 16px 38px !important;
+                overflow: hidden !important;
             }
-            .gallery-swiper .swiper-slide {
-                display: flex;
-                justify-content: center;
+            #gallerySwiper .swiper-wrapper {
                 align-items: center;
             }
-            .gallery-swiper .swiper-slide img,
-            .gallery-swiper .swiper-slide figure {
+            #gallerySwiper .swiper-slide {
+                width: 100% !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            #gallerySwiper .swiper-slide > *,
+            #gallerySwiper .swiper-slide figure,
+            #gallerySwiper .swiper-slide img {
+                width: 100% !important;
+                max-width: 100% !important;
                 margin: 0 auto !important;
-                max-width: 100%;
                 border-radius: 14px;
-                box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16), 0 4px 10px rgba(15, 23, 42, 0.08);
+                box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16), 0 4px 10px rgba(15, 23, 42, 0.08);
             }
         }
 
@@ -661,6 +686,8 @@
                     <h2>সম্মাননা</h2>
                     <p>কাজের স্বীকৃতিই পথচলার অনুপ্রেরণা</p>
                 </div>
+
+                <!-- Desktop Grid -->
                 <div class="award-grid">
                     <figure class="award reveal" style="margin:0">
                         <img src="https://rjtanjid24.github.io/me/images/mpi.jpg" alt="তারুণ্যের উৎসব ২০২৫ উপলক্ষে প্রাপ্ত সম্মাননা" loading="lazy">
@@ -674,6 +701,31 @@
                         <img src="https://rjtanjid24.github.io/me/images/btclf-a.jpg" alt="বর্ষসেরা ফিচার লেখক সম্মাননা" loading="lazy">
                         <figcaption class="cap"><h3>বর্ষসেরা ফিচার লেখক</h3><p>বাংলাদেশ তরুণ কলাম লেখক ফোরাম</p></figcaption>
                     </figure>
+                </div>
+
+                <!-- Mobile Slider -->
+                <div class="swiper awards-swiper-mobile" id="awardsSwiper" aria-label="সম্মাননা স্লাইডার">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <figure class="award">
+                                <img src="https://rjtanjid24.github.io/me/images/mpi.jpg" alt="তারুণ্যের উৎসব ২০২৫ উপলক্ষে প্রাপ্ত সম্মাননা" loading="lazy">
+                                <figcaption class="cap"><h3>তারুণ্যের উৎসব ২০২৫</h3><p>চাকরিদাতা প্রতিষ্ঠান</p></figcaption>
+                            </figure>
+                        </div>
+                        <div class="swiper-slide">
+                            <figure class="award">
+                                <img src="https://rjtanjid24.github.io/me/images/srw.jpg" alt="শাহীনা রব স্মৃতি পদক গ্রহণের ছবি" loading="lazy">
+                                <figcaption class="cap"><h3>শাহীনা রব স্মৃতি পদক</h3><p>ফিচার সাংবাদিকতায় বিশেষ অবদান</p></figcaption>
+                            </figure>
+                        </div>
+                        <div class="swiper-slide">
+                            <figure class="award">
+                                <img src="https://rjtanjid24.github.io/me/images/btclf-a.jpg" alt="বর্ষসেরা ফিচার লেখক সম্মাননা" loading="lazy">
+                                <figcaption class="cap"><h3>বর্ষসেরা ফিচার লেখক</h3><p>বাংলাদেশ তরুণ কলাম লেখক ফোরাম</p></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
             </div>
         </section>
@@ -940,13 +992,14 @@
                 <a class="icon-only-link" href="https://github.com/rjtanjid24" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github c-gh" aria-hidden="true"></i></a>
                 <a class="icon-only-link" href="https://www.behance.net/RJTanjid24" target="_blank" rel="noopener" aria-label="Behance"><i class="fa-brands fa-behance c-be" aria-hidden="true"></i></a>
                 <a class="icon-only-link" href="https://rjtanjid24.wordpress.com/" target="_blank" rel="noopener" aria-label="WordPress"><i class="fa-brands fa-wordpress c-wp" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://www.youtube.com/@rjtanjid24" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" style="color:#dc2626;" aria-hidden="true"></i></a>
             </div>
 
-            <!-- 2nd section row 2: FB Page (/t1nj94), Groups, YouTube, Threads -->
+            <!-- 2nd section row 2: FB Page, Groups, Threads -->
             <div class="contact-icon-line" aria-label="More Profiles">
-                <a class="icon-only-link" href="https://facebook.com/t1nj94" target="_blank" rel="noopener" aria-label="Facebook Page"><i class="fa-solid fa-flag c-fb" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://facebook.com/rjtanjid24" target="_blank" rel="noopener" aria-label="Facebook Page"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://facebook.com/t1nj94" target="_blank" rel="noopener" aria-label="Facebook Page"><i class="fa-brands fa-square-facebook" aria-hidden="true"></i></a>
                 <a class="icon-only-link" href="https://web.facebook.com/groups/RJTanjid24" target="_blank" rel="noopener" aria-label="Facebook Group"><i class="fa-solid fa-users c-fb" aria-hidden="true"></i></a>
-                <a class="icon-only-link" href="https://www.youtube.com/@rjtanjid24" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" style="color:#dc2626;" aria-hidden="true"></i></a>
                 <a class="icon-only-link" href="https://www.threads.com/@rjtanjid24" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
             </div>
 
@@ -975,18 +1028,35 @@
                     }
                 });
 
-                var gallerySwiperEl = document.querySelector('#gallerySwiper');
-                if (gallerySwiperEl && gallerySwiperEl.swiper) {
-                    gallerySwiperEl.swiper.params.centeredSlides = true;
-                    gallerySwiperEl.swiper.update();
-                } else if (gallerySwiperEl) {
-                    setTimeout(function () {
-                        if (gallerySwiperEl.swiper) {
-                            gallerySwiperEl.swiper.params.centeredSlides = true;
-                            gallerySwiperEl.swiper.update();
+                new Swiper('#awardsSwiper', {
+                    loop: true,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false
+                    },
+                    spaceBetween: 14,
+                    slidesPerView: 1,
+                    pagination: {
+                        el: '#awardsSwiper .swiper-pagination',
+                        clickable: true
+                    }
+                });
+
+                function syncMainGalleryMobile() {
+                    var gallerySwiperEl = document.querySelector('#gallerySwiper');
+                    if (gallerySwiperEl && gallerySwiperEl.swiper) {
+                        var sw = gallerySwiperEl.swiper;
+                        if (window.innerWidth <= 767) {
+                            sw.params.slidesPerView = 1;
+                            sw.params.centeredSlides = true;
+                            sw.params.spaceBetween = 12;
                         }
-                    }, 400);
+                        sw.update();
+                    }
                 }
+                syncMainGalleryMobile();
+                setTimeout(syncMainGalleryMobile, 400);
+                window.addEventListener('resize', syncMainGalleryMobile);
             }
 
             var articlesWrapper = document.getElementById('articlesSlides');
