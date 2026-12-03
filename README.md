@@ -1,6 +1,6 @@
-# Md. Tanjid (Tanjid Shuvro) — Personal Portfolio
+# Tanjid Shuvro — Personal Portfolio
 
-Official personal website and digital portfolio of **Md. Tanjid (Tanjid Shuvro)**, hosted at **[tanjidshuvro.pro.bd](https://tanjidshuvro.pro.bd)**.
+Official personal website and digital portfolio of **Tanjid Shuvro**, hosted at **[tanjidshuvro.pro.bd](https://tanjidshuvro.pro.bd)**.
 
 This site showcases work across journalism, feature writing, ICT training, event coordination, graphic design, and lightweight web development, along with standalone web utilities.
 
