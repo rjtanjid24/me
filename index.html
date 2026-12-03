@@ -93,40 +93,52 @@
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
         }
         .article-slide-img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            display: block;
-            background: #f1f5f9;
-        }
-        .article-slide-body {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
-            flex: 1;
-        }
-        .article-slide-title {
-            font-size: 1rem;
-            font-weight: 700;
-            line-height: 1.45;
-            color: #0f172a;
-            margin: 0;
-        }
-        .article-slide-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #0f766e;
-            text-decoration: none;
-            width: fit-content;
-        }
-        .article-slide-link:hover {
-            text-decoration: underline;
-        }
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    background: #f1f5f9;
+    cursor: zoom-in;
+}
+.article-slide-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex: 1;
+}
+.article-slide-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #0f172a;
+    margin: 0;
+    text-align: center;
+    width: 100%;
+}
+.article-slide-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0f766e;
+    text-decoration: none;
+    width: fit-content;
+    margin: 0 auto;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.article-slide-link:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
 
         /* Feedback section: slider on mobile, large spacious layout on desktop */
         .fb-slider-wrap {
@@ -1073,22 +1085,38 @@
                             if (articlesFallback) articlesFallback.hidden = false;
                             return;
                         }
-                        list.forEach(function (item) {
-                            var slide = document.createElement('div');
-                            slide.className = 'swiper-slide';
-                            var title = item.title || 'ফিচার আর্টিকেল';
-                            var url = item.url || item.link || '#';
-                            var img = item.image || item.img || '';
-                            slide.innerHTML =
-                                '<article class="article-slide-card">' +
-                                    (img ? '<img class="article-slide-img" src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" loading="lazy">' : '') +
-                                    '<div class="article-slide-body">' +
-                                        '<h3 class="article-slide-title">' + title + '</h3>' +
-                                        '<a class="article-slide-link" href="' + url + '" target="_blank" rel="noopener">পড়ুন <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>' +
-                                    '</div>' +
-                                '</article>';
-                            articlesWrapper.appendChild(slide);
-                        });
+list.forEach(function (item) {
+    var slide = document.createElement('div');
+    slide.className = 'swiper-slide';
+    var title = item.title || 'Feature Article';
+    var url = item.url || item.link || '#';
+    var img = item.image || item.img || '';
+    slide.innerHTML =
+        '<article class="article-slide-card">' +
+            (img ? '<img class="article-slide-img" src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" loading="lazy">' : '') +
+            '<div class="article-slide-body">' +
+                '<h3 class="article-slide-title">' + title + '</h3>' +
+                '<a class="article-slide-link" href="' + url + '" target="_blank" rel="noopener">অনলাইনে পড়ুন <i class="fa-solid fa-book-open" aria-hidden="true"></i></a>' +
+            '</div>' +
+        '</article>';
+
+    var imgEl = slide.querySelector('.article-slide-img');
+    if (imgEl) {
+        imgEl.addEventListener('click', function () {
+            var lb = document.getElementById('lightbox');
+            var lbImg = document.getElementById('lbImg');
+            var lbCap = document.getElementById('lbCap');
+            if (lb && lbImg) {
+                lbImg.src = img;
+                lbImg.alt = title;
+                if (lbCap) lbCap.textContent = title;
+                lb.hidden = false;
+            }
+        });
+    }
+
+    articlesWrapper.appendChild(slide);
+});
 
                         if (typeof Swiper !== 'undefined') {
                             new Swiper('#articlesSwiper', {
