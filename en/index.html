@@ -35,6 +35,399 @@
     <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
     <link href="/assets/css/style.css" rel="stylesheet">
 
+    <style>
+        /* Publication logo overlap prevention on mobile */
+        .author-card .logo-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            overflow: hidden;
+        }
+        .author-card .logo-box img {
+            max-width: 100%;
+            max-height: 44px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        @media (max-width: 576px) {
+            .author-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .author-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 8px;
+                padding: 14px 10px;
+            }
+            .author-card .logo-box {
+                width: 100%;
+                min-height: 40px;
+                margin-bottom: 2px;
+            }
+            .author-card .logo-box img {
+                max-height: 32px;
+            }
+            .author-card .name {
+                position: static;
+                line-height: 1.35;
+                word-break: break-word;
+            }
+        }
+
+        /* Feature articles carousel */
+        .articles-swiper {
+            padding-bottom: 38px;
+        }
+        .article-slide-card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .article-slide-img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+            background: #f1f5f9;
+        }
+        .article-slide-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            flex: 1;
+        }
+        .article-slide-title {
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.45;
+            color: #0f172a;
+            margin: 0;
+        }
+        .article-slide-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f766e;
+            text-decoration: none;
+            width: fit-content;
+        }
+        .article-slide-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Feedback section: slider on mobile, large spacious layout on desktop */
+        .fb-slider-wrap {
+            position: relative;
+            margin-top: 16px;
+        }
+        .fb-swiper {
+            padding-bottom: 38px;
+        }
+        .fb-slide-card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 16px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            align-items: start;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .fb-square-side {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+        }
+        .fb-square-box {
+            width: 96px;
+            height: 96px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f1f5f9;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+            flex-shrink: 0;
+        }
+        .fb-square-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .fb-event-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.35;
+            margin: 0;
+        }
+        .fb-event-org {
+            font-size: 0.82rem;
+            color: #475569;
+            line-height: 1.35;
+            margin: 3px 0 0;
+        }
+        .fb-comments-two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .fb-comment-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 13px 15px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #1e293b;
+            margin: 0;
+        }
+        .fb-comment-box footer {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #0f766e;
+        }
+
+        @media (min-width: 768px) {
+            .fb-swiper {
+                padding-bottom: 42px;
+            }
+            .fb-slide-card {
+                padding: 26px;
+                grid-template-columns: 220px 1fr;
+                gap: 26px;
+                border-radius: 20px;
+            }
+            .fb-square-side {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .fb-square-box {
+                width: 220px;
+                height: 220px;
+                border-radius: 16px;
+            }
+            .fb-event-title {
+                font-size: 1.08rem;
+            }
+            .fb-event-org {
+                font-size: 0.88rem;
+            }
+            .fb-comments-two-col {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+            .fb-comments-two-col.single-comment {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .fb-comment-box {
+                padding: 18px 20px;
+                font-size: 0.98rem;
+                line-height: 1.7;
+                border-radius: 14px;
+            }
+        }
+
+        /* Awards: clean slider on mobile, original grid on desktop */
+        .awards-swiper-mobile {
+            display: none;
+        }
+        @media (max-width: 767px) {
+            .award-grid {
+                display: none !important;
+            }
+            .awards-swiper-mobile {
+                display: block;
+                padding-bottom: 36px;
+            }
+            .awards-swiper-mobile .award {
+                margin: 0;
+            }
+        }
+
+        /* Main gallery auto-slide centering & behind shadow on mobile */
+        @media (max-width: 767px) {
+            #gallerySwiper {
+                padding: 12px 16px 38px !important;
+                overflow: hidden !important;
+            }
+            #gallerySwiper .swiper-wrapper {
+                align-items: center;
+            }
+            #gallerySwiper .swiper-slide {
+                width: 100% !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            #gallerySwiper .swiper-slide > *,
+            #gallerySwiper .swiper-slide figure,
+            #gallerySwiper .swiper-slide img {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                border-radius: 14px;
+                box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16), 0 4px 10px rgba(15, 23, 42, 0.08);
+            }
+        }
+
+        /* Centered single-column footer */
+        .footer-single-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+        }
+        .footer-icon-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .footer-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .footer-icon-btn:hover {
+            transform: translateY(-2px);
+        }
+        .footer-sep {
+            width: 100%;
+            max-width: 320px;
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            margin: 2px auto;
+        }
+        .footer-copy-only {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.88;
+        }
+
+        /* Contact dialog layout */
+        .contact-avatar-full {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            margin: 0 auto 10px;
+            flex-shrink: 0;
+        }
+        .contact-icon-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .icon-only-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .icon-only-link:hover {
+            border-color: #0f766e;
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+        .email-pill-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 0.86rem;
+            font-weight: 500;
+            max-width: 100%;
+        }
+        .email-pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #0f172a;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .email-pill-copy {
+            background: transparent;
+            border: none;
+            color: #475569;
+            cursor: pointer;
+            padding: 2px 4px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.92rem;
+        }
+        .email-pill-copy:hover {
+            color: #0f766e;
+        }
+        .contact-divider {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 14px 0 12px;
+        }
+        .contact-credit {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+        .contact-credit a {
+            color: #0f172a;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .contact-credit a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -69,9 +462,10 @@
                 <a href="#ventures">Ventures</a>
                 <a href="#expertise">Expertise</a>
                 <a href="#publications">Writing</a>
+                <a href="#articles">Articles</a>
                 <a href="#projects">Games</a>
                 <a href="#awards">Awards</a>
-                <a href="#workshops">Workshops</a>
+                <a href="#workshops">Feedback</a>
                 <a href="#testimonials">Voices</a>
                 <a href="#gallery">Gallery</a>
                 <a href="/" hreflang="bn" lang="bn">বাংলা</a>
@@ -87,9 +481,10 @@
         <a href="#ventures">Ventures</a>
         <a href="#expertise">Expertise</a>
         <a href="#publications">Writing</a>
+        <a href="#articles">Articles</a>
         <a href="#projects">Games</a>
         <a href="#awards">Awards</a>
-        <a href="#workshops">Workshops</a>
+        <a href="#workshops">Feedback</a>
         <a href="#testimonials">Voices</a>
         <a href="#gallery">Gallery</a>
         <a href="/" hreflang="bn" lang="bn">বাংলা</a>
@@ -255,7 +650,6 @@
                         <span class="name">Sara Bangla</span>
                         <span class="cta">Read articles <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
                     </a>
-
                     <a class="author-card featured reveal" href="https://www.dailyamardesh.com/author/%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BF%E0%A6%A6-%E0%A6%B6%E0%A7%81%E0%A6%AD%E0%A7%8D%E0%A6%B0" target="_blank" rel="noopener" aria-label="Author profile on Daily Amar Desh">
                         <div class="logo-box"><img src="https://images.dailyamardesh.com/ad/amardesh-shadhinotar-kotha-bole.jpg" alt="Daily Amar Desh" loading="lazy" data-fallback="Daily Amar Desh"></div>
                         <span class="name">Daily Amar Desh</span>
@@ -265,8 +659,26 @@
             </div>
         </section>
 
+        <!-- Feature Articles Carousel (/data/article.json) -->
+        <section class="section" id="articles">
+            <div class="container">
+                <div class="section-head reveal">
+                    <h2>Feature articles</h2>
+                    <p>Selected features and published pieces</p>
+                </div>
+
+                <div class="swiper articles-swiper" id="articlesSwiper" aria-label="Feature articles carousel">
+                    <div class="swiper-wrapper" id="articlesSlides"></div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev" aria-label="Previous article"></div>
+                    <div class="swiper-button-next" aria-label="Next article"></div>
+                </div>
+                <p class="empty-note" id="articlesFallback" hidden>Unable to load feature articles right now.</p>
+            </div>
+        </section>
+
         <!-- Web games -->
-        <section class="section" id="projects">
+        <section class="section alt" id="projects">
             <div class="container">
                 <div class="section-head reveal">
                     <h2>Web games</h2>
@@ -292,12 +704,14 @@
         </section>
 
         <!-- Awards -->
-        <section class="section alt" id="awards">
+        <section class="section" id="awards">
             <div class="container">
                 <div class="section-head reveal">
                     <h2>Awards and recognition</h2>
                     <p>The fuel that keeps my journey going</p>
                 </div>
+
+                <!-- Desktop Grid -->
                 <div class="award-grid">
                     <figure class="award reveal" style="margin:0">
                         <img src="https://rjtanjid24.github.io/me/images/mpi.jpg" alt="Recognition received at Youth Festival 2025" loading="lazy">
@@ -312,75 +726,148 @@
                         <figcaption class="cap"><h3>Feature Writer of the Year</h3><p>Bangladesh Young Column Writers Forum</p></figcaption>
                     </figure>
                 </div>
+
+                <!-- Mobile Slider -->
+                <div class="swiper awards-swiper-mobile" id="awardsSwiper" aria-label="Awards slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <figure class="award">
+                                <img src="https://rjtanjid24.github.io/me/images/mpi.jpg" alt="Recognition received at Youth Festival 2025" loading="lazy">
+                                <figcaption class="cap"><h3>Youth Festival 2025</h3><p>Employer organization recognition</p></figcaption>
+                            </figure>
+                        </div>
+                        <div class="swiper-slide">
+                            <figure class="award">
+                                <img src="https://rjtanjid24.github.io/me/images/srw.jpg" alt="Receiving the Shahina Rob Memorial Award" loading="lazy">
+                                <figcaption class="cap"><h3>Shahina Rob Memorial Award</h3><p>Contribution to feature journalism</p></figcaption>
+                            </figure>
+                        </div>
+                        <div class="swiper-slide">
+                            <figure class="award">
+                                <img src="https://rjtanjid24.github.io/me/images/btclf-a.jpg" alt="Feature Writer of the Year award" loading="lazy">
+                                <figcaption class="cap"><h3>Feature Writer of the Year</h3><p>Bangladesh Young Column Writers Forum</p></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
             </div>
         </section>
 
-        <!-- Workshops -->
-        <section class="section" id="workshops">
+        <!-- 4-Event Feedback Slider -->
+        <section class="section alt" id="workshops">
             <div class="container">
                 <div class="section-head reveal">
-                    <h2>Workshops and sessions</h2>
-                    <p>Sessions on writing and everyday digital skills</p>
+                    <h2>Participant feedback</h2>
                 </div>
 
-                <article class="event-feature reveal" data-event-date="2026-10-29">
-                    <div class="event-date" aria-label="October 29, 2026">
-                        <span class="day">29</span>
-                        <span class="month">October</span>
-                        <span class="year">2026</span>
-                    </div>
-                    <div class="event-body">
-                        <span class="event-status">Upcoming</span>
-                        <h3>Why Write, What to Write, How to Write?</h3>
-                        <div class="event-meta">
-                            <span><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Organized by Bangladesh Young Column Writers Forum, GSTU branch</span>
-                            <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> October 29, 2026</span>
-                        </div>
-                    </div>
-                </article>
+                <div class="fb-slider-wrap reveal">
+                    <div class="swiper fb-swiper" id="feedbackSwiper" aria-label="Participant feedback slider">
+                        <div class="swiper-wrapper">
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide">
+                                <div class="fb-slide-card">
+                                    <div class="fb-square-side">
+                                        <div class="fb-square-box">
+                                            <img src="https://rjtanjid24.github.io/me/images/btclf_campus%20feature%20banner.jpg" alt="Weaving Campus Stories" loading="lazy">
+                                        </div>
+                                        <div>
+                                            <h3 class="fb-event-title">Weaving Campus Stories</h3>
+                                            <p class="fb-event-org">Bangladesh Young Column Writers Forum, National University Branch</p>
+                                        </div>
+                                    </div>
+                                    <div class="fb-comments-two-col">
+                                        <blockquote class="fb-comment-box">
+                                            A wonderful event, brother. The whole time passed so beautifully that it still makes me smile. We joked around and had plenty of fun, and best of all, I got to learn so many new things through this session.
+                                            <footer>Fahima Akter</footer>
+                                        </blockquote>
+                                        <blockquote class="fb-comment-box">
+                                            It was an excellent event. Many thanks and gratitude to Tanjid Shuvro bhai for giving us your valuable time. I hope you will give us more opportunities to learn new things from you in the future.
+                                            <footer>Sabbir Hasan Nirob</footer>
+                                        </blockquote>
+                                    </div>
+                                </div>
+                            </div>
 
-                <h3 class="sub-head reveal">What participants said</h3>
-                <p class="sub-lead reveal">Feedback from earlier sessions (translated from Bengali)</p>
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide">
+                                <div class="fb-slide-card">
+                                    <div class="fb-square-side">
+                                        <div class="fb-square-box">
+                                            <img src="https://rjtanjid24.github.io/me/images/The%20Digital%20Pen-00.jpg" alt="The Digital Pen" loading="lazy">
+                                        </div>
+                                        <div>
+                                            <h3 class="fb-event-title">The Digital Pen</h3>
+                                            <p class="fb-event-org">Bangladesh Young Column Writers Forum, National University Branch</p>
+                                        </div>
+                                    </div>
+                                    <div class="fb-comments-two-col">
+                                        <blockquote class="fb-comment-box">
+                                            Thank you, brother. These little details would have remained unknown to me had they not been shown or pointed out. I learned something new and got a truly unique workshop.
+                                            <footer>Umme Salma Toha</footer>
+                                        </blockquote>
+                                        <blockquote class="fb-comment-box">
+                                            Many thanks to Tanjid Shuvro bhai for organizing such a nice and productive workshop. It was new to me that so many computer tasks can be done so easily on a mobile phone. Today's session helped me learn many unfamiliar things.
+                                            <footer>Tanvir Ahmad</footer>
+                                        </blockquote>
+                                    </div>
+                                </div>
+                            </div>
 
-                <div class="feedback-grid">
-                    <div class="fb-col reveal">
-                        <div class="fb-banner"><img src="https://rjtanjid24.github.io/me/images/btclf_campus%20feature%20banner.jpg" alt="Banner of the campus feature workshop" loading="lazy"></div>
-                        <h3>Weaving Campus Stories</h3>
-                        <div class="fb-meta">
-                            <span><i class="fa-solid fa-tag" aria-hidden="true"></i>Campus feature workshop</span>
-                            <span><i class="fa-solid fa-building" aria-hidden="true"></i>Organized by Bangladesh Young Column Writers Forum, National University branch</span>
-                        </div>
-                        <blockquote class="quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i>A wonderful event, brother. The whole time passed so beautifully that it still makes me smile. We joked around and had plenty of fun, but the best part was learning so many new things.<footer>Fahima Akter</footer></blockquote>
-                        <blockquote class="quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i>It was an excellent event. Thank you, Tanjid Shuvro bhai, for giving us your valuable time. I hope you will give us more chances to learn from you.<footer>Sabbir Hasan Nirob</footer></blockquote>
-                    </div>
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide">
+                                <div class="fb-slide-card">
+                                    <div class="fb-square-side">
+                                        <div class="fb-square-box">
+                                            <img src="https://rjtanjid24.github.io/me/images/eden%20feature%2026.jpg" alt="Feature Writing Workshop" loading="lazy">
+                                        </div>
+                                        <div>
+                                            <h3 class="fb-event-title">Feature Writing Workshop</h3>
+                                            <p class="fb-event-org">Bangladesh Young Column Writers Forum, Eden Mohila College Branch</p>
+                                        </div>
+                                    </div>
+                                    <div class="fb-comments-two-col">
+                                        <blockquote class="fb-comment-box">
+                                            Your session is worth attending just to learn how to keep members engaged throughout the entire time. In short, to write, you have to read—taking that reminder once again.
+                                            <footer>Tayaba Khanam</footer>
+                                        </blockquote>
+                                        <blockquote class="fb-comment-box">
+                                            Brother, sincere thanks for being with us and presenting such a rich session. Sharing your experience and knowledge with us at this event is undoubtedly an inspiration for us.
+                                            <footer>Progga Das</footer>
+                                        </blockquote>
+                                    </div>
+                                </div>
+                            </div>
 
-                    <div class="fb-col reveal">
-                        <div class="fb-banner"><img src="https://rjtanjid24.github.io/me/images/The%20Digital%20Pen-00.jpg" alt="Banner of The Digital Pen workshop" loading="lazy"></div>
-                        <h3>The Digital Pen</h3>
-                        <div class="fb-meta">
-                            <span><i class="fa-solid fa-tag" aria-hidden="true"></i>Everyday digital skills workshop</span>
-                            <span><i class="fa-solid fa-building" aria-hidden="true"></i>Organized by Bangladesh Young Column Writers Forum, National University branch</span>
+                            <!-- Slide 4 -->
+                            <div class="swiper-slide">
+                                <div class="fb-slide-card">
+                                    <div class="fb-square-side">
+                                        <div class="fb-square-box">
+                                            <img src="https://rjtanjid24.github.io/me/images/gstu_workshop.jpg" alt="Why Write, What to Write, How to Write?" loading="lazy">
+                                        </div>
+                                        <div>
+                                            <h3 class="fb-event-title">Why Write, What to Write, How to Write?</h3>
+                                            <p class="fb-event-org">Bangladesh Young Column Writers Forum, GSTU Branch • October 29, 2026</p>
+                                        </div>
+                                    </div>
+                                    <div class="fb-comments-two-col single-comment">
+                                        <blockquote class="fb-comment-box">
+                                            Assalamu Alaikum, brother. I am Nayima Akter, Joint General Secretary, Bangladesh Young Column Writers Forum, GSTU Branch. Today's session was wonderful, brother. It was the best, and I learned a lot.
+                                            <footer>Nayima Akter</footer>
+                                        </blockquote>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <blockquote class="quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i>Thank you, brother. These little details would have stayed unknown to me if you had not shown them. I learned something new and attended a truly unique workshop.<footer>Umme Salma Toha</footer></blockquote>
-                        <blockquote class="quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i>Many thanks for such a useful workshop. It was new to me that so many computer tasks can be done easily on a mobile phone. I learned a lot of things today.<footer>Tanvir Ahmad</footer></blockquote>
-                    </div>
-
-                    <div class="fb-col reveal">
-                        <div class="fb-banner"><img src="https://rjtanjid24.github.io/me/images/eden%20feature%2026.jpg" alt="Banner of the feature workshop at Eden Mohila College" loading="lazy"></div>
-                        <h3>Feature workshop</h3>
-                        <div class="fb-meta">
-                            <span><i class="fa-solid fa-tag" aria-hidden="true"></i>Detailed feature writing workshop</span>
-                            <span><i class="fa-solid fa-building" aria-hidden="true"></i>Organized by Bangladesh Young Column Writers Forum, Eden Mohila College branch</span>
-                        </div>
-                        <blockquote class="quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i>Your session is worth attending just to learn how to keep members alert from start to finish. The takeaway for me: to write, you must read. Taking that as a reminder again.<footer>Tayaba Khanam</footer></blockquote>
-                        <blockquote class="quote"><i class="fa-solid fa-quote-left" aria-hidden="true"></i>Sincere thanks for being with us and giving us such a rich session. The way you shared your experience and knowledge was truly inspiring for all of us.<footer>Progga Das</footer></blockquote>
+                        <div class="swiper-pagination"></div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Testimonials -->
-        <section class="section alt" id="testimonials">
+        <section class="section" id="testimonials">
             <div class="container">
                 <div class="section-head reveal">
                     <h2>Voices of inspiration</h2>
@@ -422,7 +909,7 @@
         </section>
 
         <!-- Gallery -->
-        <section class="section" id="gallery">
+        <section class="section alt" id="gallery">
             <div class="container">
                 <div class="gallery-head">
                     <div>
@@ -449,29 +936,33 @@
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Centered Single-Column Footer -->
     <footer class="footer" id="footer">
-        <div class="container footer-grid">
-            <div>
-                <h2>Tanjid<span>.</span></h2>
-                <p class="tagline">WORDS • STYLE • CREATION</p>
-                <div class="social">
-                    <a class="s-fb" href="https://facebook.com/t1nj94" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-                    <a class="s-in" href="https://www.linkedin.com/in/therjtanjid/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-                    <a class="s-gh" href="https://github.com/rjtanjid24" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    <a class="s-be" href="https://www.behance.net/RJTanjid24" target="_blank" rel="noopener" aria-label="Behance"><i class="fa-brands fa-behance" aria-hidden="true"></i></a>
-                    <a class="s-x" href="https://x.com/rjtanjid24" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-                    <a class="s-ig" href="https://instagram.com/rjtanjid24" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-                </div>
+        <div class="container footer-single-col">
+            <h2>Tanjid<span>.</span></h2>
+            <p class="tagline">WORDS • STYLE • CREATION</p>
+
+            <div class="footer-icon-row" aria-label="Social and contact links">
+                <a class="footer-icon-btn s-fb" href="https://facebook.com/rjtanjid24" target="_blank" rel="noopener" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                </a>
+                <a class="footer-icon-btn s-in" href="https://www.linkedin.com/in/therjtanjid/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                </a>
+                <a class="footer-icon-btn" href="mailto:hello@tanjidshuvro.pro.bd" aria-label="Email">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                </a>
+                <a class="footer-icon-btn" href="tel:+8809696126075" aria-label="Phone">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                </a>
+                <a class="footer-icon-btn" href="/legal" aria-label="Privacy">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                </a>
             </div>
-            <div class="quick">
-                <a href="mailto:hello@tanjidshuvro.pro.bd" aria-label="Send an email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-                <a href="tel:+8809696126075" aria-label="Call"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
-            </div>
-            <div class="copy">
-                <p>© <span id="year">2026</span> Tanjid Shuvro. All rights reserved.</p>
-                <p>Designed by <a href="https://facebook.com/RJTanjid24" target="_blank" rel="noopener">RJ Tanjid</a></p>
-            </div>
+
+            <hr class="footer-sep">
+
+            <p class="footer-copy-only">© <span id="year">2026</span> Tanjid Shuvro. All rights reserved.</p>
         </div>
     </footer>
 
@@ -492,43 +983,166 @@
     <dialog class="contact" id="contactDialog" aria-label="Contact">
         <div class="contact-box">
             <button type="button" class="contact-close" id="contactClose" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-            <img class="contact-avatar" src="https://rjtanjid24.github.io/me/images/tanjid.jpg" alt="Tanjid Shuvro" width="112" height="112">
+            <img class="contact-avatar-full" src="https://rjtanjid24.github.io/me/images/tanjid.jpg" alt="Tanjid Shuvro" width="104" height="104">
             <h2>Tanjid Shuvro</h2>
-            <p class="sub">Connect with me across the web</p>
 
-            <div class="contact-title">Portfolios &amp; Writing</div>
-            <div class="link-grid">
-                <a class="link-item" href="https://www.jagonews24.com/author/Tanjid-Shuvra" target="_blank" rel="noopener"><i class="fa-solid fa-newspaper c-ad" aria-hidden="true"></i> Jago News</a>
-                <a class="link-item" href="https://github.com/rjtanjid24" target="_blank" rel="noopener"><i class="fa-brands fa-github c-gh" aria-hidden="true"></i> GitHub</a>
-                <a class="link-item" href="https://www.behance.net/RJTanjid24" target="_blank" rel="noopener"><i class="fa-brands fa-behance c-be" aria-hidden="true"></i> Behance</a>
-                <a class="link-item" href="https://rjtanjid24.wordpress.com/" target="_blank" rel="noopener"><i class="fa-brands fa-wordpress c-wp" aria-hidden="true"></i> WordPress Blog</a>
+            <!-- Line 1: Facebook Profile, LinkedIn, X, Instagram, SMS -->
+            <div class="contact-icon-line" aria-label="Social & SMS">
+                <a class="icon-only-link" href="https://web.facebook.com/tanjid.ahamed.779" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f c-fb" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://www.linkedin.com/in/therjtanjid/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in c-in" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://x.com/rjtanjid24" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter c-x" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://instagram.com/rjtanjid24" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram c-ig" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://tanjidshuvro.pro.bd/sms" target="_blank" rel="noopener" aria-label="SMS"><i class="fa-solid fa-comment-sms c-be" aria-hidden="true"></i></a>
             </div>
 
-            <div class="contact-title">Professional &amp; Social</div>
-            <div class="link-grid">
-                <a class="link-item" href="https://www.linkedin.com/in/therjtanjid/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin c-in" aria-hidden="true"></i> LinkedIn</a>
-                <a class="link-item" href="https://x.com/rjtanjid24" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter c-x" aria-hidden="true"></i> X (Twitter)</a>
-                <a class="link-item" href="https://instagram.com/rjtanjid24" target="_blank" rel="noopener"><i class="fa-brands fa-instagram c-ig" aria-hidden="true"></i> Instagram</a>
+            <!-- Line break + Email box with inline copy icon at end -->
+            <div class="contact-icon-line">
+                <div class="email-pill-box">
+                    <a class="email-pill-link" href="mailto:hello@tanjidshuvro.pro.bd">
+                        <i class="fa-regular fa-envelope c-ad" aria-hidden="true"></i>
+                        <span>hello@tanjidshuvro.pro.bd</span>
+                    </a>
+                    <button type="button" class="email-pill-copy" aria-label="Copy email address" onclick="navigator.clipboard.writeText('hello@tanjidshuvro.pro.bd').then(function(){var i=this.querySelector('i');i.className='fa-solid fa-check';setTimeout(function(){i.className='fa-regular fa-copy'},1500)}.bind(this))">
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="contact-title">Facebook</div>
-            <div class="link-grid">
-                <a class="link-item" href="https://web.facebook.com/tanjid.ahamed.779" target="_blank" rel="noopener"><i class="fa-solid fa-user c-fb" aria-hidden="true"></i> Personal Profile</a>
-                <a class="link-item" href="https://facebook.com/rjtanjid24" target="_blank" rel="noopener"><i class="fa-solid fa-flag c-fb" aria-hidden="true"></i> Main Page</a>
-                <a class="link-item" href="https://facebook.com/t1nj94" target="_blank" rel="noopener"><i class="fa-solid fa-flag c-fb" aria-hidden="true"></i> Alternate Page</a>
-                <a class="link-item" href="https://web.facebook.com/groups/RJTanjid24" target="_blank" rel="noopener"><i class="fa-solid fa-users c-fb" aria-hidden="true"></i> Facebook Group</a>
+            <hr class="contact-divider">
+
+            <!-- 2nd section row 1: Jago News, GitHub, Behance, WordPress, YouTube -->
+            <div class="contact-icon-line" aria-label="Writing & Code">
+                <a class="icon-only-link" href="https://www.jagonews24.com/author/Tanjid-Shuvra" target="_blank" rel="noopener" aria-label="Jago News"><i class="fa-solid fa-newspaper c-ad" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://github.com/rjtanjid24" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github c-gh" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://www.behance.net/RJTanjid24" target="_blank" rel="noopener" aria-label="Behance"><i class="fa-brands fa-behance c-be" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://rjtanjid24.wordpress.com/" target="_blank" rel="noopener" aria-label="WordPress"><i class="fa-brands fa-wordpress c-wp" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://www.youtube.com/@rjtanjid24" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" style="color:#dc2626;" aria-hidden="true"></i></a>
             </div>
 
-            <div class="link-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
-                <a class="link-item" href="mailto:hello@tanjidshuvro.pro.bd"><i class="fa-solid fa-envelope c-ad" aria-hidden="true"></i> Email</a>
-                <button type="button" class="link-item" aria-label="Copy email address" onclick="navigator.clipboard.writeText('hello@tanjidshuvro.pro.bd').then(function(){var s=this.querySelector('span');s.textContent='Copied!';setTimeout(function(){s.textContent='Copy'},1500)}.bind(this))"><i class="fa-regular fa-copy c-gh" aria-hidden="true"></i> <span>Copy</span></button>
-                <a class="link-item" href="https://tanjidshuvro.pro.bd/sms" target="_blank" rel="noopener"><i class="fa-solid fa-paper-plane c-in" aria-hidden="true"></i> Anonymous</a>
-                <a class="link-item" href="https://tanjidshuvro.pro.bd/sms" target="_blank" rel="noopener"><i class="fa-solid fa-comment-sms c-be" aria-hidden="true"></i> SMS</a>
+            <!-- 2nd section row 2: FB Page, Groups, Threads -->
+            <div class="contact-icon-line" aria-label="More Profiles">
+                <a class="icon-only-link" href="https://facebook.com/rjtanjid24" target="_blank" rel="noopener" aria-label="Facebook Page"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://facebook.com/t1nj94" target="_blank" rel="noopener" aria-label="Facebook Page"><i class="fa-brands fa-square-facebook" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://web.facebook.com/groups/RJTanjid24" target="_blank" rel="noopener" aria-label="Facebook Group"><i class="fa-solid fa-users c-fb" aria-hidden="true"></i></a>
+                <a class="icon-only-link" href="https://www.threads.com/@rjtanjid24" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+            </div>
+
+            <div class="contact-credit">
+                Design &amp; Develop by <a href="https://facebook.com/rjtanjid24" target="_blank" rel="noopener">RJ Tanjid</a>
             </div>
         </div>
     </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
     <script src="/assets/js/main.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof Swiper !== 'undefined') {
+                new Swiper('#feedbackSwiper', {
+                    loop: true,
+                    autoplay: {
+                        delay: 4500,
+                        disableOnInteraction: false
+                    },
+                    spaceBetween: 16,
+                    slidesPerView: 1,
+                    pagination: {
+                        el: '#feedbackSwiper .swiper-pagination',
+                        clickable: true
+                    }
+                });
+
+                new Swiper('#awardsSwiper', {
+                    loop: true,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false
+                    },
+                    spaceBetween: 14,
+                    slidesPerView: 1,
+                    pagination: {
+                        el: '#awardsSwiper .swiper-pagination',
+                        clickable: true
+                    }
+                });
+
+                function syncMainGalleryMobile() {
+                    var gallerySwiperEl = document.querySelector('#gallerySwiper');
+                    if (gallerySwiperEl && gallerySwiperEl.swiper) {
+                        var sw = gallerySwiperEl.swiper;
+                        if (window.innerWidth <= 767) {
+                            sw.params.slidesPerView = 1;
+                            sw.params.centeredSlides = true;
+                            sw.params.spaceBetween = 12;
+                        }
+                        sw.update();
+                    }
+                }
+                syncMainGalleryMobile();
+                setTimeout(syncMainGalleryMobile, 400);
+                window.addEventListener('resize', syncMainGalleryMobile);
+            }
+
+            var articlesWrapper = document.getElementById('articlesSlides');
+            var articlesFallback = document.getElementById('articlesFallback');
+            if (articlesWrapper) {
+                fetch('/data/article.json')
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('Network response was not ok');
+                        return res.json();
+                    })
+                    .then(function (items) {
+                        var list = Array.isArray(items) ? items : (items.articles || []);
+                        if (!list.length) {
+                            if (articlesFallback) articlesFallback.hidden = false;
+                            return;
+                        }
+                        list.forEach(function (item) {
+                            var slide = document.createElement('div');
+                            slide.className = 'swiper-slide';
+                            var title = item.title || 'Feature Article';
+                            var url = item.url || item.link || '#';
+                            var img = item.image || item.img || '';
+                            slide.innerHTML =
+                                '<article class="article-slide-card">' +
+                                    (img ? '<img class="article-slide-img" src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" loading="lazy">' : '') +
+                                    '<div class="article-slide-body">' +
+                                        '<h3 class="article-slide-title">' + title + '</h3>' +
+                                        '<a class="article-slide-link" href="' + url + '" target="_blank" rel="noopener">Read more <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>' +
+                                    '</div>' +
+                                '</article>';
+                            articlesWrapper.appendChild(slide);
+                        });
+
+                        if (typeof Swiper !== 'undefined') {
+                            new Swiper('#articlesSwiper', {
+                                loop: list.length > 1,
+                                autoplay: {
+                                    delay: 3800,
+                                    disableOnInteraction: false
+                                },
+                                spaceBetween: 18,
+                                slidesPerView: 1,
+                                breakpoints: {
+                                    640: { slidesPerView: 2 },
+                                    1024: { slidesPerView: 3 }
+                                },
+                                pagination: {
+                                    el: '#articlesSwiper .swiper-pagination',
+                                    clickable: true
+                                },
+                                navigation: {
+                                    nextEl: '#articlesSwiper .swiper-button-next',
+                                    prevEl: '#articlesSwiper .swiper-button-prev'
+                                }
+                            });
+                        }
+                    })
+                    .catch(function () {
+                        if (articlesFallback) articlesFallback.hidden = false;
+                    });
+            }
+        });
+    </script>
 </body>
 </html>
