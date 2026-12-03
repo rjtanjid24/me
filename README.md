@@ -41,6 +41,9 @@ me/
 ├── sitemap.xml         # XML sitemap for SEO indexing
 ├── LICENSE             # Copyright & usage notice
 └── README.md           # Repository documentation
+```
+
+---
 
 ## Tech Stack
 
@@ -48,12 +51,16 @@ me/
 - **Data & PWA:** JSON data feeds, Web App Manifest, Service Worker (`/sms/sw.js`)
 - **Hosting & Domain:** GitHub Pages with custom `.pro.bd` domain
 
+---
+
 ## Contact
 
-- **Email:** [hello@tanjidshuvro.pro.bd](mailto:tanjid@jagobulletin.com)
+- **Email:** [hello@tanjidshuvro.pro.bd](mailto:hello@tanjidshuvro.pro.bd)
 - **Website:** [tanjidshuvro.pro.bd](https://tanjidshuvro.pro.bd)
 - **GitHub:** [@rjtanjid24](https://github.com/rjtanjid24)
 - **LinkedIn:** [therjtanjid](https://www.linkedin.com/in/therjtanjid)
+
+---
 
 ## License
 
